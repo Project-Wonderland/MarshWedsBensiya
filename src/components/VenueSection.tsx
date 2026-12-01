@@ -85,32 +85,7 @@ export default function VenueSection() {
               Chudalappara, Kerala 676501, India
             </p>
 
-            {/* Event Itinerary Badges */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-6">
-              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#C5A059]/30">
-                <span className="text-[11px] uppercase tracking-wider text-[#85642B] font-semibold block mb-1">
-                  Wedding Matrimony
-                </span>
-                <p className="font-serif text-lg text-[#132E22] font-medium">
-                  11:00 AM
-                </p>
-                <p className="text-xs text-[#706456] mt-0.5 font-sans">
-                  Wedding Vows &amp; Ring Exchange
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#C5A059]/30">
-                <span className="text-[11px] uppercase tracking-wider text-[#85642B] font-semibold block mb-1">
-                  Grand Feast &amp; Reception
-                </span>
-                <p className="font-serif text-lg text-[#132E22] font-medium">
-                  12:00 PM Onwards
-                </p>
-                <p className="text-xs text-[#706456] mt-0.5 font-sans">
-                  Lunch &amp; Fellowship
-                </p>
-              </div>
-            </div>
+            
           </div>
 
           {/* Action Buttons */}
@@ -150,46 +125,14 @@ export default function VenueSection() {
           </div>
         </motion.div>
 
-        {/* Right: Stylized Map Card & Travel Guide */}
+        {/* Right: Travel Guide */}
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.9, delay: 0.15 }}
-          className="lg:col-span-5 flex flex-col justify-between gap-4"
+          className="lg:col-span-5 flex flex-col justify-center"
         >
-          {/* Interactive Map Preview Card */}
-          <a
-            href={googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Open Illikkal Convention Center on Google Maps"
-            className="group relative rounded-2xl overflow-hidden glass-card border border-[#C5A059]/40 p-4 shadow-lg shadow-[#132E22]/5 block hover:border-[#C5A059] transition-all duration-300 hover:shadow-xl"
-          >
-            <div className="relative w-full h-56 rounded-xl overflow-hidden bg-gradient-to-br from-[#1E4D3A] via-[#132E22] to-[#0D261A] flex flex-col items-center justify-center p-6 text-center text-[#FAF7F2]">
-              {/* Subtle Map Grid lines */}
-              <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#E5CD8B_1px,transparent_1px)] [background-size:16px_16px]" />
-
-              <div className="relative z-10 flex flex-col items-center">
-                <div className="w-14 h-14 rounded-full bg-[#E5CD8B]/20 backdrop-blur-md flex items-center justify-center mb-3 border border-[#E5CD8B]/60 shadow-lg group-hover:scale-110 group-hover:bg-[#E5CD8B]/30 transition-all duration-300 animate-bounce">
-                  <MapPin className="w-7 h-7 text-[#E5CD8B]" />
-                </div>
-
-                <p className="font-serif text-xl font-normal text-[#E5CD8B] tracking-wide mb-1">
-                  Illikkal Convention Center
-                </p>
-                <p className="text-xs text-[#E6EFEA]/80 font-sans max-w-xs mb-4">
-                  Chudalappara, Kerala • PIN: 676501
-                </p>
-
-                <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/20 group-hover:bg-white/30 text-white text-xs font-sans tracking-wide transition-colors backdrop-blur-sm border border-white/30">
-                  <span>View Hall on Google Maps</span>
-                  <ExternalLink className="w-3 h-3" />
-                </span>
-              </div>
-            </div>
-          </a>
-
           {/* Travel Assistance Card */}
           <div className="glass-card rounded-2xl p-5 border border-[#C5A059]/40 text-xs text-[#524B42] space-y-3">
             <p className="font-serif text-sm font-semibold text-[#132E22] tracking-wide uppercase">

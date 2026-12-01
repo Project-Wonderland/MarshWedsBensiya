@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Montserrat, Alex_Brush } from "next/font/google";
-import DevtoolsIndicatorOrnament from "@/components/DevtoolsIndicatorOrnament";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -67,7 +66,6 @@ export default function RootLayout({
       className={`${cormorant.variable} ${alexBrush.variable} ${montserrat.variable} scroll-smooth`}
     >
       <body className="min-h-screen bg-[#FAF7F2] text-[#242424] font-sans antialiased selection:bg-[#C5A059]/20 selection:text-[#132E22]">
-        <DevtoolsIndicatorOrnament />
         {children}
       </body>
     </html>

@@ -5,97 +5,65 @@ import { Volume2, VolumeX, Sparkles } from "lucide-react";
 
 export default function AudioToggle() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Play delicate romantic ambient melody via Web Audio API
-  const startMelody = () => {
-    try {
-      const AudioContextClass =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      if (!AudioContextClass) return;
-
-      if (!audioCtxRef.current) {
-        audioCtxRef.current = new AudioContextClass();
-      }
-
-      if (audioCtxRef.current.state === "suspended") {
-        audioCtxRef.current.resume();
-      }
-
-      const ctx = audioCtxRef.current;
-
-      // Chord notes progression: D Major 9, G Major 7, B Minor 7, A Sus 4 (Dreamy romantic wedding frequencies)
-      const notes = [
-        293.66, 369.99, 440.0, 554.37, // D, F#, A, C#
-        392.0, 493.88, 587.33, 739.99, // G, B, D, F#
-        246.94, 293.66, 369.99, 440.0, // B, D, F#, A
-        220.0, 277.18, 329.63, 440.0,  // A, C#, E, A
-      ];
-
-      let noteIndex = 0;
-
-      const playChime = () => {
-        if (!ctx || ctx.state === "closed") return;
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        // Warm sine wave with subtle triangle warmth
-        osc.type = "sine";
-        const freq = notes[noteIndex % notes.length];
-        noteIndex++;
-
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-
-        // Soft bell/harp envelope
-        gain.gain.setValueAtTime(0.001, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.045, ctx.currentTime + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.8);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start();
-        osc.stop(ctx.currentTime + 1.85);
-      };
-
-      // Play immediately, then every 600ms with romantic cadence
-      playChime();
-      intervalRef.current = setInterval(playChime, 620);
-      setIsPlaying(true);
-    } catch {
-      // Audio context might fail or be blocked by browser
-    }
-  };
-
-  const stopMelody = () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-    if (audioCtxRef.current && audioCtxRef.current.state === "running") {
-      audioCtxRef.current.suspend();
-    }
-    setIsPlaying(false);
-  };
-
-  const toggleAudio = () => {
-    if (isPlaying) {
-      stopMelody();
-    } else {
-      startMelody();
-    }
-  };
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
+    const audio = new Audio("/audio/wild-dreams.mpeg");
+    audio.loop = true;
+    audio.volume = 0.5;
+    audio.preload = "auto";
+    audioRef.current = audio;
+
+    let hasStarted = false;
+
+    const startOnScroll = () => {
+      if (hasStarted) return;
+
+      hasStarted = true;
+
+      void audio.play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {
+          setIsPlaying(false);
+          hasStarted = false;
+        });
+
+      window.removeEventListener("scroll", startOnScroll);
+      window.removeEventListener("wheel", startOnScroll);
+      window.removeEventListener("touchmove", startOnScroll);
+    };
+
+    window.addEventListener("scroll", startOnScroll, { passive: true });
+    window.addEventListener("wheel", startOnScroll, { passive: true });
+    window.addEventListener("touchmove", startOnScroll, { passive: true });
+
     return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      if (audioCtxRef.current) audioCtxRef.current.close();
+      window.removeEventListener("scroll", startOnScroll);
+      window.removeEventListener("wheel", startOnScroll);
+      window.removeEventListener("touchmove", startOnScroll);
+      audio.pause();
+      audio.src = "";
+      audioRef.current = null;
     };
   }, []);
+
+  const toggleAudio = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+      return;
+    }
+
+    try {
+      await audio.play();
+      setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
+    }
+  };
 
   return (
     <div className="fixed top-5 right-5 z-50">
