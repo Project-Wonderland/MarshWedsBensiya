@@ -147,7 +147,7 @@ export default function HeroSection() {
           <div className="flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-[#C5A059]/40 shadow-sm">
             <Calendar className="w-4 h-4 text-[#AA8440]" />
             <span className="font-medium tracking-wide">
-              Saturday, January 16, 2027
+              Saturday, January 16, 2027 - Time: 11:30 AM
             </span>
           </div>
 

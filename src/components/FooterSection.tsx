@@ -21,8 +21,8 @@ export default function FooterSection() {
         <FloralDivider className="my-3" />
 
         <p className="font-serif italic text-base md:text-lg text-[#524B42] max-w-md mx-auto leading-relaxed">
-          &ldquo;Two lives, two hearts, joined together in friendship, united
-          forever in love.&rdquo;
+          &ldquo; Clothe yourselves with love, for it is a perfect bond of union &rdquo;
+           Colossians 3:14 
         </p>
 
         <a

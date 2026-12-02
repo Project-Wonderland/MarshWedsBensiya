@@ -44,7 +44,7 @@ export default function VenueSection() {
         </div>
 
         <h2 className="text-3xl md:text-5xl font-serif text-[#132E22] tracking-tight">
-          Ceremony &amp; Celebration Venue
+          Wedding Venue
         </h2>
 
         <FloralDivider className="my-3" />
