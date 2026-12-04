@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Gnana Bensiya & Arun Marshlin | Wedding Celebration",
   description:
-    "Together with their families, Gnana Bensiya & Arun Marshlin joyfully invite you to celebrate their wedding on January 16, 2027 at Illikkal Convention Center, Chudalappara, Kerala.",
+    "Together with Our families, Gnana Bensiya & Arun Marshlin joyfully invite you to celebrate their wedding on January 16, 2027 at Illikkal Convention Center, Chudalappara, Kerala.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
