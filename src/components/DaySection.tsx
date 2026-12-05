@@ -14,7 +14,7 @@ import { FloralDivider } from "./Ornaments";
 const EVENTS = [
   {
     time: "11:30 AM",
-    title: "Wedding Ring Exchange",
+    title: "Wedding & Ring Exchange",
     note: "Please be seated by 11:15 AM",
     place: "Illikkal Convention Center",
     extra: "Dress code · Traditional",

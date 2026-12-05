@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Volume2, VolumeX, Sparkles } from "lucide-react";
+import { INVITATION_OPEN_EVENT } from "@/lib/envelope";
 
 export default function AudioToggle() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -14,24 +15,12 @@ export default function AudioToggle() {
     audio.preload = "auto";
     audioRef.current = audio;
 
-    // Browsers only allow audio after a real user gesture. Scroll/wheel/touchmove
-    // often don't count, so we also listen for gestures that do (touchend, pointerdown,
-    // keydown) and keep listening until playback actually starts.
-    const events: (keyof WindowEventMap)[] = [
-      "scroll",
-      "wheel",
-      "touchmove",
-      "touchend",
-      "pointerdown",
-      "keydown",
-    ];
+    // Music starts when the visitor clicks the wax seal. The envelope dispatches this event
+    // synchronously inside that click, so browsers allow playback. Not on scroll.
     let started = false;
     let trying = false;
 
-    const removeListeners = () =>
-      events.forEach((e) => window.removeEventListener(e, startOnInteraction));
-
-    function startOnInteraction() {
+    const startMusic = () => {
       if (started || trying) return;
       trying = true;
 
@@ -40,22 +29,19 @@ export default function AudioToggle() {
         .then(() => {
           started = true;
           setIsPlaying(true);
-          removeListeners();
         })
         .catch(() => {
-          // Blocked by autoplay policy: stay listening for the next gesture.
+          // Blocked by the browser: the visitor can still use the music button.
         })
         .finally(() => {
           trying = false;
         });
-    }
+    };
 
-    events.forEach((e) =>
-      window.addEventListener(e, startOnInteraction, { passive: true }),
-    );
+    window.addEventListener(INVITATION_OPEN_EVENT, startMusic);
 
     return () => {
-      removeListeners();
+      window.removeEventListener(INVITATION_OPEN_EVENT, startMusic);
       audio.pause();
       audio.src = "";
       audioRef.current = null;

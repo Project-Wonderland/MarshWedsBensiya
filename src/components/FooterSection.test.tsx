@@ -1,0 +1,62 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import FooterSection from "./FooterSection";
+
+describe("FooterSection", () => {
+  it("names the couple", () => {
+    render(<FooterSection />);
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Arun Marshlin & Gnana Bensiya" }),
+    ).toBeInTheDocument();
+  });
+
+  it("includes the scripture verse", () => {
+    render(<FooterSection />);
+    expect(screen.getByText(/Clothe yourselves with love/)).toBeInTheDocument();
+    expect(screen.getByText(/Colossians 3:14/)).toBeInTheDocument();
+  });
+
+  it("shows the date and venue as a Google Maps link", () => {
+    render(<FooterSection />);
+    const link = screen.getByRole("link", { name: /January 16, 2027/ });
+    expect(link).toHaveTextContent("Illikkal Convention Center, Kerala");
+    expect(link).toHaveAttribute("href", "https://maps.app.goo.gl/egGVsMvbf6EXfVQk6?g_st=ac");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link.getAttribute("rel")).toContain("noopener");
+  });
+
+  it("shows the hashtag", () => {
+    render(<FooterSection />);
+    expect(screen.getByText("#MarshlinWedsBensiya")).toBeInTheDocument();
+  });
+
+  it("'Back to top' scrolls smoothly to the top", async () => {
+    render(<FooterSection />);
+    await userEvent.click(screen.getByRole("button", { name: "Back to top" }));
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+  });
+
+  it("uses readable, invitation-appropriate font sizes for the footer text", () => {
+    render(<FooterSection />);
+    const tooSmall = /text-\[(?:[0-9]|1[01])px\]/; // anything under 12px
+    // (the tiny caption inside the decorative monogram badge is deliberately excluded)
+    const readable = [
+      screen.getByRole("heading", { level: 3 }),
+      screen.getByText(/Clothe yourselves with love/),
+      screen.getByRole("link", { name: /January 16, 2027/ }),
+      screen.getByText("#MarshlinWedsBensiya").parentElement as HTMLElement,
+      screen.getByText("Made with").parentElement as HTMLElement,
+    ];
+    for (const el of readable) expect(el.getAttribute("class") ?? "").not.toMatch(tooSmall);
+
+    // headline and verse are large and in the invitation's serif face
+    expect(screen.getByRole("heading", { level: 3 })).toHaveClass("font-serif", "text-3xl");
+    expect(screen.getByText(/Clothe yourselves with love/)).toHaveClass("font-serif", "text-lg");
+  });
+
+  it("is a footer landmark", () => {
+    render(<FooterSection />);
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+  });
+});

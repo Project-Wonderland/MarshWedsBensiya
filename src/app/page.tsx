@@ -1,4 +1,5 @@
 import AudioToggle from "@/components/AudioToggle";
+import EnvelopeIntro from "@/components/envelope/EnvelopeIntro";
 import HeroSection from "@/components/HeroSection";
 import HostsSection from "@/components/HostsSection";
 import CountdownSection from "@/components/CountdownSection";
@@ -10,6 +11,9 @@ import FooterSection from "@/components/FooterSection";
 export default function Home() {
   return (
     <main className="relative min-h-screen bg-[#FAF7F2] text-[#222222] overflow-x-hidden selection:bg-[#C5A059]/20 selection:text-[#132E22]">
+      {/* Envelope opening screen: shown once per session, then hands over to the invitation below */}
+      <EnvelopeIntro />
+
       {/* Floating Audio Ambient Player */}
       <AudioToggle />
 
