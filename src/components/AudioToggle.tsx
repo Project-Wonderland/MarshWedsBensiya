@@ -14,33 +14,48 @@ export default function AudioToggle() {
     audio.preload = "auto";
     audioRef.current = audio;
 
-    let hasStarted = false;
+    // Browsers only allow audio after a real user gesture. Scroll/wheel/touchmove
+    // often don't count, so we also listen for gestures that do (touchend, pointerdown,
+    // keydown) and keep listening until playback actually starts.
+    const events: (keyof WindowEventMap)[] = [
+      "scroll",
+      "wheel",
+      "touchmove",
+      "touchend",
+      "pointerdown",
+      "keydown",
+    ];
+    let started = false;
+    let trying = false;
 
-    const startOnScroll = () => {
-      if (hasStarted) return;
+    const removeListeners = () =>
+      events.forEach((e) => window.removeEventListener(e, startOnInteraction));
 
-      hasStarted = true;
+    function startOnInteraction() {
+      if (started || trying) return;
+      trying = true;
 
-      void audio.play()
-        .then(() => setIsPlaying(true))
+      audio
+        .play()
+        .then(() => {
+          started = true;
+          setIsPlaying(true);
+          removeListeners();
+        })
         .catch(() => {
-          setIsPlaying(false);
-          hasStarted = false;
+          // Blocked by autoplay policy: stay listening for the next gesture.
+        })
+        .finally(() => {
+          trying = false;
         });
+    }
 
-      window.removeEventListener("scroll", startOnScroll);
-      window.removeEventListener("wheel", startOnScroll);
-      window.removeEventListener("touchmove", startOnScroll);
-    };
-
-    window.addEventListener("scroll", startOnScroll, { passive: true });
-    window.addEventListener("wheel", startOnScroll, { passive: true });
-    window.addEventListener("touchmove", startOnScroll, { passive: true });
+    events.forEach((e) =>
+      window.addEventListener(e, startOnInteraction, { passive: true }),
+    );
 
     return () => {
-      window.removeEventListener("scroll", startOnScroll);
-      window.removeEventListener("wheel", startOnScroll);
-      window.removeEventListener("touchmove", startOnScroll);
+      removeListeners();
       audio.pause();
       audio.src = "";
       audioRef.current = null;

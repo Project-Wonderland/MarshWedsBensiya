@@ -11,16 +11,16 @@ export default function FooterSection() {
 
   return (
     <footer className="relative pt-16 pb-12 px-4 border-t border-[#C5A059]/30 bg-gradient-to-b from-transparent to-[#F3ECE2]/60 text-center">
-      <div className="max-w-xl mx-auto flex flex-col items-center">
+      <div className="max-w-3xl mx-auto flex flex-col items-center">
         <MonogramBadge className="mb-4" />
 
-        <h3 className="text-2xl sm:text-3xl font-serif text-[#132E22] font-normal tracking-wide">
+        <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#132E22] font-normal tracking-wide leading-tight text-balance">
           Arun Marshlin &amp; Gnana Bensiya
         </h3>
 
         <FloralDivider className="my-3" />
 
-        <p className="font-serif italic text-base md:text-lg text-[#524B42] max-w-md mx-auto leading-relaxed">
+        <p className="font-serif italic text-lg sm:text-xl md:text-2xl text-[#524B42] max-w-lg mx-auto leading-relaxed">
           &ldquo; Clothe yourselves with love, for it is a perfect bond of union &rdquo;
            Colossians 3:14 
         </p>
@@ -30,12 +30,12 @@ export default function FooterSection() {
           target="_blank"
           rel="noopener noreferrer"
           title="Open Illikkal Convention Center in Google Maps"
-          className="text-xs uppercase tracking-[0.25em] text-[#85642B] hover:text-[#132E22] font-medium font-sans mt-3 inline-flex items-center gap-1 transition-colors"
+          className="text-[13px] sm:text-sm uppercase tracking-[0.18em] sm:tracking-[0.22em] leading-relaxed text-[#85642B] hover:text-[#132E22] font-medium font-sans mt-4 inline-flex items-center justify-center gap-1 text-center transition-colors"
         >
           <span>January 16, 2027 • Illikkal Convention Center, Kerala</span>
         </a>
 
-        <div className="mt-6 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#132E22] text-[#E5CD8B] text-xs font-serif tracking-widest uppercase shadow">
+        <div className="mt-6 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#132E22] text-[#E5CD8B] text-sm sm:text-base font-serif tracking-widest uppercase shadow">
           <span>#MarshlinWedsBensiya</span>
         </div>
 
@@ -49,9 +49,9 @@ export default function FooterSection() {
           <ArrowUp className="w-4 h-4" />
         </button>
 
-        <p className="text-[11px] text-[#8C8071] font-sans mt-4 flex items-center gap-1 justify-center">
+        <p className="text-xs sm:text-sm text-[#8C8071] font-sans mt-5 flex flex-wrap items-center gap-1 justify-center">
           <span>Made with</span>
-          <Heart className="w-3 h-3 text-red-500 fill-red-500 inline" />
+          <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 inline" />
           <span>to celebrate Marshlin &amp; Bensiya</span>
         </p>
       </div>

@@ -14,7 +14,7 @@ export default function HostsSection() {
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: false, margin: "-80px" }}
         transition={{ duration: 0.9 }}
         className="text-center mb-14"
       >
@@ -30,7 +30,7 @@ export default function HostsSection() {
         <FloralDivider className="my-3" />
 
         <p className="text-sm md:text-base text-[#524B42] max-w-xl mx-auto font-sans leading-relaxed">
-          &ldquo;Together with their families, we invite you to share in our joy as we
+          &ldquo;Together with Our families, we invite you to share in our joy as we
           unite our lives and exchange our vows in the presence of God and loved
           ones.&rdquo;
         </p>
@@ -43,7 +43,7 @@ export default function HostsSection() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: false, margin: "-60px" }}
           transition={{ duration: 0.9, delay: 0.2 }}
           className="relative glass-card rounded-2xl p-8 md:p-10 text-center shadow-lg shadow-[#132E22]/5 hover:shadow-xl transition-all duration-300 border border-[#C5A059]/40 group"
         >
@@ -83,7 +83,7 @@ export default function HostsSection() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: false, margin: "-60px" }}
           transition={{ duration: 0.9, delay: 0.1 }}
           className="relative glass-card rounded-2xl p-8 md:p-10 text-center shadow-lg shadow-[#132E22]/5 hover:shadow-xl transition-all duration-300 border border-[#C5A059]/40 group"
         >

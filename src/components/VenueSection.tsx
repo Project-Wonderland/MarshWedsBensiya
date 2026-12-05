@@ -9,8 +9,6 @@ import {
   Check,
   Navigation,
   Compass,
-  Car,
-  Plane,
 } from "lucide-react";
 import { CornerFlourish, FloralDivider } from "./Ornaments";
 
@@ -34,7 +32,7 @@ export default function VenueSection() {
       <motion.div
         initial={{ opacity: 0, y: 35 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-70px" }}
+        viewport={{ once: false, margin: "-70px" }}
         transition={{ duration: 0.9 }}
         className="text-center mb-12"
       >
@@ -61,9 +59,9 @@ export default function VenueSection() {
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: false, margin: "-60px" }}
           transition={{ duration: 0.9 }}
-          className="lg:col-span-7 glass-card rounded-2xl p-7 md:p-10 relative flex flex-col justify-between border border-[#C5A059]/40 shadow-lg shadow-[#132E22]/5"
+          className="lg:col-span-12 lg:max-w-3xl lg:w-full lg:mx-auto glass-card rounded-2xl p-7 md:p-10 relative flex flex-col justify-between border border-[#C5A059]/40 shadow-lg shadow-[#132E22]/5"
         >
           <CornerFlourish position="top-left" />
           <CornerFlourish position="bottom-right" />
@@ -125,40 +123,6 @@ export default function VenueSection() {
           </div>
         </motion.div>
 
-        {/* Right: Travel Guide */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.9, delay: 0.15 }}
-          className="lg:col-span-5 flex flex-col justify-center"
-        >
-          {/* Travel Assistance Card */}
-          <div className="glass-card rounded-2xl p-5 border border-[#C5A059]/40 text-xs text-[#524B42] space-y-3">
-            <p className="font-serif text-sm font-semibold text-[#132E22] tracking-wide uppercase">
-              Guest Transit Reference
-            </p>
-
-            <div className="flex items-start gap-3">
-              <Plane className="w-4 h-4 text-[#AA8440] shrink-0 mt-0.5" />
-              <div>
-                <span className="font-medium text-[#132E22]">
-                  Calicut Int&apos;l Airport (CCJ):
-                </span>{" "}
-                ~30-40 km via NH66. Taxis and airport cabs readily available.
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <Car className="w-4 h-4 text-[#AA8440] shrink-0 mt-0.5" />
-              <div>
-                <span className="font-medium text-[#132E22]">By Road &amp; Rail:</span>{" "}
-                Accessible via Tirur / Parappanangadi Railway stations with smooth
-                road connections to Puthuparamba Rd.
-              </div>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

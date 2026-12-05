@@ -2,6 +2,7 @@ import AudioToggle from "@/components/AudioToggle";
 import HeroSection from "@/components/HeroSection";
 import HostsSection from "@/components/HostsSection";
 import CountdownSection from "@/components/CountdownSection";
+import DaySection from "@/components/DaySection";
 import VenueSection from "@/components/VenueSection";
 import RsvpSection from "@/components/RsvpSection";
 import FooterSection from "@/components/FooterSection";
@@ -20,6 +21,9 @@ export default function Home() {
 
       {/* Countdown Section (react-countdown to Midnight Jan 16, 2027) */}
       <CountdownSection />
+
+      {/* Our Day Section (scroll-driven timeline of the schedule) */}
+      <DaySection />
 
       {/* Venue Section (Google Maps linking, address copy, schedule) */}
       <VenueSection />

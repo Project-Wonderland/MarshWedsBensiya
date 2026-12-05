@@ -108,7 +108,7 @@ export default function RsvpSection() {
       <motion.div
         initial={{ opacity: 0, y: 35 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-70px" }}
+        viewport={{ once: false, margin: "-70px" }}
         transition={{ duration: 0.9 }}
         className="text-center mb-12"
       >
@@ -134,7 +134,7 @@ export default function RsvpSection() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: false, margin: "-60px" }}
           transition={{ duration: 0.9 }}
           className="lg:col-span-6 glass-card rounded-2xl p-7 md:p-9 relative border border-[#C5A059]/40 shadow-lg shadow-[#132E22]/5"
         >
@@ -262,7 +262,7 @@ export default function RsvpSection() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: false, margin: "-60px" }}
           transition={{ duration: 0.9, delay: 0.15 }}
           className="lg:col-span-6 space-y-3.5"
         >

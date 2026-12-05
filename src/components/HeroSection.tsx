@@ -80,7 +80,7 @@ export default function HeroSection() {
         >
           <span className="h-[1px] w-6 bg-[#C5A059]/60" />
           <p className="text-xs sm:text-sm uppercase tracking-[0.3em] text-[#7A571E] font-medium font-sans">
-            Together with their families
+            Together with our families
           </p>
           <span className="h-[1px] w-6 bg-[#C5A059]/60" />
         </motion.div>
@@ -146,8 +146,10 @@ export default function HeroSection() {
         >
           <div className="flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-[#C5A059]/40 shadow-sm">
             <Calendar className="w-4 h-4 text-[#AA8440]" />
-            <span className="font-medium tracking-wide">
-              Saturday, January 16, 2027 - Time: 11:30 AM
+            {/* Date and time are each kept whole; the time drops to its own line only if space runs out */}
+            <span className="font-medium tracking-wide text-center">
+              <span className="whitespace-nowrap">Saturday, January 16, 2027 -</span>{" "}
+              <span className="whitespace-nowrap">Time: 11:30 AM</span>
             </span>
           </div>
 
