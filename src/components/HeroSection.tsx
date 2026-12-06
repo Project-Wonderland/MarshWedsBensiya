@@ -1,12 +1,25 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, Sparkles, ArrowDown } from "lucide-react";
 import { MonogramBadge, FloralDivider } from "./Ornaments";
 import { triggerConfetti } from "@/lib/confetti";
 import { generateGoogleCalendarUrl } from "@/lib/calendar";
 
+// Scrolled further than this and the visitor has clearly got the message.
+const HIDE_CUE_AFTER_PX = 80;
+
 export default function HeroSection() {
+  const [atTop, setAtTop] = useState(true);
+
+  useEffect(() => {
+    const update = () => setAtTop(window.scrollY <= HIDE_CUE_AFTER_PX);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   const handleSaveTheDate = () => {
     triggerConfetti();
     const calendarUrl = generateGoogleCalendarUrl();
@@ -21,7 +34,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-[100dvh] flex flex-col items-center justify-between px-4 py-8 md:py-12 overflow-hidden text-center">
+    <section className="relative min-h-[100dvh] flex flex-col items-center justify-between px-4 pt-8 pb-28 md:pt-12 [@media(max-height:780px)]:pt-4 [@media(max-height:780px)]:pb-24 overflow-hidden text-center">
       {/* Background Ambience & Subtle Floating Elements */}
       <div className="absolute inset-0 pointer-events-none -z-10 bg-radial from-[#FAF7F2] via-[#F6EFE6] to-[#EDE3D4] opacity-90" />
 
@@ -59,7 +72,7 @@ export default function HeroSection() {
         initial={{ opacity: 0, scale: 0.6, y: -20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-6 md:mt-4 mb-8 md:mb-12"
+        className="mt-6 md:mt-4 mb-8 md:mb-12 [@media(max-height:780px)]:mt-2 [@media(max-height:780px)]:mb-4"
       >
         <MonogramBadge />
       </motion.div>
@@ -172,7 +185,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1.35 }}
-          className="flex flex-wrap items-center justify-center gap-3.5 mt-6 w-full sm:w-auto"
+          className="flex flex-wrap items-center justify-center gap-3.5 mt-6 [@media(max-height:780px)]:mt-4 w-full sm:w-auto"
         >
           {/* Save The Date Celebration Button */}
           <button
@@ -201,13 +214,29 @@ export default function HeroSection() {
       </motion.div>
 
       {/* Scroll Down Indicator */}
+      {/* Floating: pinned to the bottom of the screen so it can never fall below the fold on
+          short phones. It fades away once the visitor starts scrolling. */}
+      {/* Soft cream fade behind the cue, so on very short screens any content it overlaps reads cleanly */}
+      <div
+        aria-hidden="true"
+        data-testid="scroll-cue-fade"
+        className={`fixed inset-x-0 bottom-0 h-24 z-30 pointer-events-none bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/85 to-transparent transition-opacity duration-500 ${
+          atTop ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <motion.button
         type="button"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.7, duration: 0.8 }}
+        animate={{ opacity: atTop ? 1 : 0 }}
+        transition={{ delay: atTop ? 0.3 : 0, duration: 0.5 }}
         aria-label="Scroll down to the invitation"
-        className="mt-4 flex flex-col items-center gap-2 cursor-pointer text-[#7A571E] hover:text-[#132E22] transition-colors"
+        aria-hidden={!atTop}
+        tabIndex={atTop ? 0 : -1}
+        data-testid="scroll-cue"
+        data-visible={atTop}
+        className={`fixed left-1/2 -translate-x-1/2 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex flex-col items-center gap-2 px-5 pt-2 pb-1 rounded-full cursor-pointer text-[#7A571E] hover:text-[#132E22] transition-colors ${
+          atTop ? "" : "pointer-events-none"
+        }`}
         onClick={() => scrollToSection("hosts-section")}
       >
         <span className="text-xs sm:text-sm tracking-[0.3em] uppercase font-sans font-semibold">

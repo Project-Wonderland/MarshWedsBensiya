@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HeroSection from "./HeroSection";
 
 const { triggerConfetti } = vi.hoisted(() => ({ triggerConfetti: vi.fn() }));
@@ -66,6 +66,90 @@ describe("HeroSection", () => {
     const cue = screen.getByRole("button", { name: "Scroll down to the invitation" });
     expect(cue).toHaveTextContent("Scroll Down");
     expect(cue.querySelector("svg")).toBeInTheDocument();
+  });
+
+  describe("floating scroll cue", () => {
+    const scrollTo = (y: number) =>
+      act(() => {
+        Object.defineProperty(window, "scrollY", { value: y, configurable: true });
+        window.dispatchEvent(new Event("scroll"));
+      });
+
+    afterEach(() => scrollTo(0));
+
+    it("is pinned to the bottom of the screen, above the page content", () => {
+      render(<HeroSection />);
+      const cue = screen.getByTestId("scroll-cue");
+      expect(cue).toHaveClass("fixed", "z-40");
+      expect(cue.className).toMatch(/bottom-\[max\(1rem,env\(safe-area-inset-bottom\)\)\]/);
+      // not inside the hero's flow, so a short phone screen can't push it off-screen
+      expect(cue).toHaveClass("left-1/2", "-translate-x-1/2");
+    });
+
+    it("sits under the envelope overlay (z-index 100) so it isn't shown on the envelope", () => {
+      render(<HeroSection />);
+      const z = Number(/z-(\d+)/.exec(screen.getByTestId("scroll-cue").className)?.[1]);
+      expect(z).toBeLessThan(100);
+    });
+
+    it("is visible and clickable at the top of the page", () => {
+      render(<HeroSection />);
+      const cue = screen.getByTestId("scroll-cue");
+      expect(cue).toHaveAttribute("data-visible", "true");
+      expect(cue).not.toHaveClass("pointer-events-none");
+    });
+
+    it("fades away (and stops catching taps) once the visitor scrolls", () => {
+      render(<HeroSection />);
+      scrollTo(300);
+
+      const cue = screen.getByTestId("scroll-cue");
+      expect(cue).toHaveAttribute("data-visible", "false");
+      expect(cue).toHaveClass("pointer-events-none");
+      expect(cue).toHaveAttribute("aria-hidden", "true");
+    });
+
+    it("tolerates a tiny scroll (bounce / rubber-banding) without hiding", () => {
+      render(<HeroSection />);
+      scrollTo(30);
+      expect(screen.getByTestId("scroll-cue")).toHaveAttribute("data-visible", "true");
+    });
+
+    it("comes back when the visitor returns to the top", () => {
+      render(<HeroSection />);
+      scrollTo(500);
+      scrollTo(0);
+      expect(screen.getByTestId("scroll-cue")).toHaveAttribute("data-visible", "true");
+    });
+
+    it("stops listening to scroll when the hero is removed", () => {
+      const remove = vi.spyOn(window, "removeEventListener");
+      const { unmount } = render(<HeroSection />);
+      unmount();
+      expect(remove).toHaveBeenCalledWith("scroll", expect.any(Function));
+    });
+
+    it("leaves room at the bottom of the hero so content never hides behind the cue", () => {
+      const { container } = render(<HeroSection />);
+      expect(container.querySelector("section")).toHaveClass("pb-28");
+    });
+
+    it("tightens the hero on short screens (<= 780px tall) so it fits above the cue", () => {
+      const { container } = render(<HeroSection />);
+      expect(container.querySelector("section")?.className).toContain(
+        "[@media(max-height:780px)]:pb-24",
+      );
+    });
+
+    it("has a soft backdrop that shows and hides together with the cue and never blocks taps", () => {
+      render(<HeroSection />);
+      const fade = screen.getByTestId("scroll-cue-fade");
+      expect(fade).toHaveClass("fixed", "pointer-events-none", "opacity-100");
+
+      scrollTo(400);
+      expect(fade).toHaveClass("opacity-0");
+      expect(fade).not.toHaveClass("opacity-100");
+    });
   });
 
   it("the scroll cue scrolls smoothly to the hosts section", async () => {
