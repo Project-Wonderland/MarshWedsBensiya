@@ -68,11 +68,8 @@ export default function HostsSection() {
 
           <div className="h-[1px] w-16 mx-auto bg-[#C5A059]/40 my-4" />
 
-          <p className="text-xs text-[#7A6E5F] font-sans tracking-wide uppercase mb-1">
-            Joyfully invite you to celebrate
-          </p>
-          <p className="text-xs text-[#7A6E5F] font-sans tracking-wide uppercase mb-2">
-            their beloved son
+          <p className="text-xs text-[#7A6E5F] font-sans tracking-wide uppercase leading-relaxed mb-2">
+            Joyfully invite you to celebrate the wedding of their beloved son
           </p>
 
           <p className="text-xl md:text-2xl font-serif text-[#132E22] font-medium tracking-wide">
@@ -108,11 +105,8 @@ export default function HostsSection() {
 
           <div className="h-[1px] w-16 mx-auto bg-[#C5A059]/40 my-4" />
 
-          <p className="text-xs text-[#7A6E5F] font-sans tracking-wide uppercase mb-1">
-            Cordially invite you to celebrate
-          </p>
-          <p className="text-xs text-[#7A6E5F] font-sans tracking-wide uppercase mb-2">
-            their beloved daughter
+          <p className="text-xs text-[#7A6E5F] font-sans tracking-wide uppercase leading-relaxed mb-2">
+            Cordially invite you to celebrate the wedding of their beloved daughter
           </p>
 
           <p className="text-xl md:text-2xl font-serif text-[#132E22] font-medium tracking-wide">

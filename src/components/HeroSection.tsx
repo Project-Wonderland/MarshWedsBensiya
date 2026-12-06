@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Calendar, MapPin, Heart, Sparkles, ChevronDown } from "lucide-react";
+import { Calendar, MapPin, Sparkles, ArrowDown } from "lucide-react";
 import { MonogramBadge, FloralDivider } from "./Ornaments";
 import { triggerConfetti } from "@/lib/confetti";
 import { generateGoogleCalendarUrl } from "@/lib/calendar";
@@ -201,23 +201,28 @@ export default function HeroSection() {
       </motion.div>
 
       {/* Scroll Down Indicator */}
-      <motion.div
+      <motion.button
+        type="button"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.7, duration: 0.8 }}
-        className="mt-4 flex flex-col items-center gap-1.5 cursor-pointer text-[#7A571E]/80 hover:text-[#132E22] transition-colors"
+        aria-label="Scroll down to the invitation"
+        className="mt-4 flex flex-col items-center gap-2 cursor-pointer text-[#7A571E] hover:text-[#132E22] transition-colors"
         onClick={() => scrollToSection("hosts-section")}
       >
-        <span className="text-[10px] tracking-[0.25em] uppercase font-sans font-medium">
-          Scroll to Explore
+        <span className="text-xs sm:text-sm tracking-[0.3em] uppercase font-sans font-semibold">
+          Scroll Down
         </span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        {/* The arrow hops up and down so visitors notice there is more to see */}
+        <motion.span
+          data-testid="scroll-arrow"
+          className="flex items-center justify-center w-9 h-9 rounded-full border border-[#C5A059] bg-[#FAF7F2]/80 shadow-sm"
+          animate={{ y: [0, 12, 0] }}
+          transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ChevronDown className="w-4 h-4 text-[#C5A059]" />
-        </motion.div>
-      </motion.div>
+          <ArrowDown className="w-5 h-5 text-[#AA8440]" strokeWidth={2.25} />
+        </motion.span>
+      </motion.button>
     </section>
   );
 }

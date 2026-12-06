@@ -17,7 +17,7 @@ const EVENTS = [
     title: "Wedding & Ring Exchange",
     note: "Please be seated by 11:15 AM",
     place: "Illikkal Convention Center",
-    extra: "Dress code · Traditional",
+    extra: "Dress code · Elegant and Modest",
   },
   {
     time: "12:30 PM",

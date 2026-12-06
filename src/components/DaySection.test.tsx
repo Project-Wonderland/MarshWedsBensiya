@@ -52,7 +52,8 @@ describe("DaySection ('Our Day' timeline)", () => {
   it("shows the dress code on the ring exchange", () => {
     render(<DaySection />);
     const first = screen.getAllByRole("listitem")[0];
-    expect(within(first).getByText(/Dress code/)).toBeInTheDocument();
+    expect(within(first).getByText("Dress code · Elegant and Modest")).toBeInTheDocument();
+    expect(screen.queryByText(/Traditional/)).not.toBeInTheDocument();
   });
 
   it("matches the invitation fonts: serif headings, sans small labels", () => {

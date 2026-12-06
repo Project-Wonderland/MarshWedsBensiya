@@ -61,6 +61,13 @@ describe("HeroSection", () => {
     expect(features).toBe("noopener,noreferrer");
   });
 
+  it("tells visitors to scroll: a 'Scroll Down' button with an arrow", () => {
+    render(<HeroSection />);
+    const cue = screen.getByRole("button", { name: "Scroll down to the invitation" });
+    expect(cue).toHaveTextContent("Scroll Down");
+    expect(cue.querySelector("svg")).toBeInTheDocument();
+  });
+
   it("the scroll cue scrolls smoothly to the hosts section", async () => {
     const scrollIntoView = vi.fn();
     const target = document.createElement("div");
@@ -69,7 +76,7 @@ describe("HeroSection", () => {
     document.body.appendChild(target);
 
     render(<HeroSection />);
-    await userEvent.click(screen.getByText("Scroll to Explore"));
+    await userEvent.click(screen.getByRole("button", { name: "Scroll down to the invitation" }));
 
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth" });
     target.remove();
@@ -77,6 +84,8 @@ describe("HeroSection", () => {
 
   it("the scroll cue does nothing (and doesn't crash) if the target is missing", async () => {
     render(<HeroSection />);
-    await expect(userEvent.click(screen.getByText("Scroll to Explore"))).resolves.not.toThrow();
+    await expect(
+      userEvent.click(screen.getByRole("button", { name: "Scroll down to the invitation" })),
+    ).resolves.not.toThrow();
   });
 });

@@ -23,7 +23,9 @@ describe("HostsSection", () => {
     const card = screen.getByText("Groom's Parents").parentElement as HTMLElement;
     expect(card).toHaveTextContent("Vijaya Kumar");
     expect(card).toHaveTextContent("Nirmala");
-    expect(card).toHaveTextContent("their beloved son");
+    expect(card).toHaveTextContent(
+      "Joyfully invite you to celebrate the wedding of their beloved son",
+    );
     expect(card).toHaveTextContent("Arun Marshlin");
   });
 
@@ -33,7 +35,9 @@ describe("HostsSection", () => {
     const card = screen.getByText("Bride's Parents").parentElement as HTMLElement;
     expect(card).toHaveTextContent("Vincent Paulraj");
     expect(card).toHaveTextContent("Prakasi");
-    expect(card).toHaveTextContent("their beloved daughter");
+    expect(card).toHaveTextContent(
+      "Cordially invite you to celebrate the wedding of their beloved daughter",
+    );
     expect(card).toHaveTextContent("Gnana Bensiya");
   });
 });
