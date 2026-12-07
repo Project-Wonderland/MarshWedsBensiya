@@ -11,6 +11,53 @@ describe("FooterSection", () => {
     ).toBeInTheDocument();
   });
 
+  it("stacks the names on mobile: name, centred '&', name", () => {
+    render(<FooterSection />);
+    const heading = screen.getByRole("heading", { level: 3 });
+    const parts = Array.from(heading.children);
+
+    expect(parts.map((p) => p.textContent?.trim())).toEqual(["Arun Marshlin", "&", "Gnana Bensiya"]);
+    // each part is its own line on mobile (block), and the '&' is centred
+    for (const part of parts) expect(part).toHaveClass("block");
+    expect(screen.getByTestId("footer-ampersand")).toHaveClass("text-center");
+  });
+
+  it("puts the names back on one line from the sm breakpoint (640px) up", () => {
+    render(<FooterSection />);
+    for (const part of Array.from(screen.getByRole("heading", { level: 3 }).children)) {
+      expect(part).toHaveClass("sm:inline");
+    }
+  });
+
+  it("uses the gold script '&' on mobile only", () => {
+    render(<FooterSection />);
+    const amp = screen.getByTestId("footer-ampersand");
+    // base (mobile) styles
+    expect(amp).toHaveClass("block", "text-center", "font-script", "italic", "text-[#C5A059]");
+    // every mobile-only style is reset at sm+, so larger screens look exactly as before
+    expect(amp).toHaveClass("sm:inline", "sm:font-serif", "sm:not-italic", "sm:text-[#132E22]");
+  });
+
+  it("keeps the large-screen heading unchanged: one serif line, same sizes as before", () => {
+    render(<FooterSection />);
+    const heading = screen.getByRole("heading", { level: 3 });
+    expect(heading).toHaveClass("font-serif", "text-3xl", "sm:text-4xl", "md:text-5xl", "tracking-wide");
+    expect(heading).toHaveAccessibleName("Arun Marshlin & Gnana Bensiya");
+
+    // no mobile-only spacing leaks into larger screens
+    const amp = screen.getByTestId("footer-ampersand");
+    expect(amp).toHaveClass("sm:my-0");
+    expect(amp.className).not.toMatch(/(^|\s)(sm|md|lg):mx-/);
+    expect(amp).toHaveClass("sm:text-4xl", "md:text-5xl"); // same size steps as the heading
+  });
+
+  it("applies the stacked layout to mobile only: every 'block' part is released at sm", () => {
+    render(<FooterSection />);
+    for (const part of Array.from(screen.getByRole("heading", { level: 3 }).children)) {
+      expect(part).toHaveClass("block", "sm:inline");
+    }
+  });
+
   it("includes the scripture verse", () => {
     render(<FooterSection />);
     expect(screen.getByText(/Clothe yourselves with love/)).toBeInTheDocument();

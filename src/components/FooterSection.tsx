@@ -14,8 +14,16 @@ export default function FooterSection() {
       <div className="max-w-3xl mx-auto flex flex-col items-center">
         <MonogramBadge className="mb-4" />
 
-        <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#132E22] font-normal tracking-wide leading-tight text-balance">
-          Arun Marshlin &amp; Gnana Bensiya
+        {/* Mobile: name / & / name, stacked and centred. From sm up it sits on one line. */}
+        <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#132E22] font-normal tracking-wide leading-tight">
+          <span className="block sm:inline">Arun Marshlin</span>{" "}
+          <span
+            data-testid="footer-ampersand"
+            className="block my-1 text-center font-script italic text-[#C5A059] text-4xl sm:inline sm:my-0 sm:font-serif sm:not-italic sm:text-[#132E22] sm:text-4xl md:text-5xl"
+          >
+            &amp;
+          </span>{" "}
+          <span className="block sm:inline">Gnana Bensiya</span>
         </h3>
 
         <FloralDivider className="my-3" />
