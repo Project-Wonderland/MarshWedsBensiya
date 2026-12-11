@@ -16,7 +16,7 @@ export default function VerseSection({ className = "" }: { className?: string })
         transition={{ duration: 0.9 }}
         className="flex flex-col items-center"
       >
-        <blockquote className="font-serif italic text-xl sm:text-3xl md:text-4xl text-[#132E22] leading-snug max-w-2xl text-balance">
+        <blockquote className="font-serif italic text-[clamp(14px,4.6vw,22px)] sm:text-2xl md:text-3xl text-[#132E22] leading-snug whitespace-nowrap">
           &ldquo;A threefold cord cannot quickly be torn apart.&rdquo;
         </blockquote>
 

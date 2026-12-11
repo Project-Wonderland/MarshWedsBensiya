@@ -71,6 +71,11 @@ export default function CountdownSection() {
     );
   };
 
+  const handleSaveTheDate = () => {
+    triggerConfetti();
+    window.open(generateGoogleCalendarUrl(), "_blank", "noopener,noreferrer");
+  };
+
   const handleCelebrate = () => {
     triggerConfetti();
     triggerGoldenShower();
@@ -125,15 +130,14 @@ export default function CountdownSection() {
             <span>Send Confetti Shower</span>
           </button>
 
-          <a
-            href={generateGoogleCalendarUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={handleSaveTheDate}
+            type="button"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-card hover:bg-[#F3ECE2] text-[#132E22] font-medium text-xs sm:text-sm tracking-wide border border-[#C5A059]/40 shadow-sm transition-all duration-300 active:scale-95"
           >
             <CalendarPlus className="w-4 h-4 text-[#AA8440]" />
-            <span>Google Calendar</span>
-          </a>
+            <span>Save the Date</span>
+          </button>
         </div>
       </motion.div>
     </section>
