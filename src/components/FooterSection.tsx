@@ -28,9 +28,12 @@ export default function FooterSection() {
 
         <FloralDivider className="my-3" />
 
-        <p className="font-serif italic text-lg sm:text-xl md:text-2xl text-[#524B42] max-w-lg mx-auto leading-relaxed">
-          &ldquo; Clothe yourselves with love, for it is a perfect bond of union &rdquo;
-           Colossians 3:14 
+        {/* One unbroken line from sm up; on phones it wraps evenly rather than leaving a lone word */}
+        <p className="font-serif italic text-lg sm:text-xl md:text-2xl text-[#524B42] mx-auto leading-relaxed text-balance sm:whitespace-nowrap">
+          &ldquo;Clothe yourselves with love, for it is a perfect bond of union&rdquo;
+        </p>
+        <p className="mt-2 text-xs sm:text-sm uppercase tracking-[0.2em] text-[#85642B] font-medium font-sans">
+          Colossians 3:14
         </p>
 
         <a

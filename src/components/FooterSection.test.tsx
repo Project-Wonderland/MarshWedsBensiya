@@ -64,6 +64,16 @@ describe("FooterSection", () => {
     expect(screen.getByText(/Colossians 3:14/)).toBeInTheDocument();
   });
 
+  it("keeps the reference on its own line, apart from the quote", () => {
+    render(<FooterSection />);
+    const quote = screen.getByText(/Clothe yourselves with love/);
+    const reference = screen.getByText("Colossians 3:14");
+    expect(reference).not.toBe(quote);
+    expect(quote).not.toHaveTextContent("Colossians");
+    expect(quote).toHaveClass("sm:whitespace-nowrap"); // the quote itself never breaks on wider screens
+    expect(quote.compareDocumentPosition(reference) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("shows the date and venue as a Google Maps link", () => {
     render(<FooterSection />);
     const link = screen.getByRole("link", { name: /January 16, 2027/ });

@@ -66,6 +66,7 @@ describe("Home page (whole invitation)", () => {
     const { container } = render(<Home />);
     const text = container.textContent ?? "";
     const order = [
+      "A threefold cord cannot quickly be torn apart", // opening verse
       "Together with our families", // hero
       "Together in Love & Gratitude", // hosts
       "Until We Say", // countdown

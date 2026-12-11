@@ -22,6 +22,27 @@ describe("HeroSection", () => {
     expect(screen.queryByText("Together with Our families")).not.toBeInTheDocument();
   });
 
+  it("invites guests to celebrate 'our wedding'", () => {
+    render(<HeroSection />);
+    expect(
+      screen.getByText("Joyfully invite you to celebrate our wedding"),
+    ).toBeInTheDocument();
+  });
+
+  it("reads names, then 'Together with our families', then the invitation line", () => {
+    const { container } = render(<HeroSection />);
+    const text = container.textContent ?? "";
+    const order = [
+      "Arun Marshlin",
+      "and",
+      "Gnana Bensiya",
+      "Together with our families",
+      "Joyfully invite you to celebrate our wedding",
+    ].map((s) => text.indexOf(s, text.indexOf("Arun Marshlin")));
+    expect(order.every((i) => i >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
   it("shows both names as headings", () => {
     render(<HeroSection />);
     expect(screen.getByRole("heading", { name: "Arun Marshlin" })).toBeInTheDocument();

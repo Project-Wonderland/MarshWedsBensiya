@@ -31,7 +31,7 @@ export default function HostsSection() {
 
         <p className="text-sm md:text-base text-[#524B42] max-w-xl mx-auto font-sans leading-relaxed">
           &ldquo;Together with Our families, we invite you to share in our joy as we
-          unite our lives and exchange our vows in the presence of God and loved
+          unite our lives and exchange our vows in the presence of Jehovah and loved
           ones.&rdquo;
         </p>
       </motion.div>

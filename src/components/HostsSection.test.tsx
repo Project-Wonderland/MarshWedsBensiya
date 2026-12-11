@@ -17,6 +17,11 @@ describe("HostsSection", () => {
     expect(screen.queryByText(/their families/i)).not.toBeInTheDocument();
   });
 
+  it("spells Jehovah correctly", () => {
+    render(<HostsSection />);
+    expect(screen.getByText(/presence of Jehovah and loved ones/)).toBeInTheDocument();
+  });
+
   it("introduces the groom's parents", () => {
     render(<HostsSection />);
     expect(screen.getByText("Groom's Parents")).toBeInTheDocument();
