@@ -71,10 +71,19 @@ describe("HeroSection", () => {
     expect(link.getAttribute("rel")).toContain("noopener");
   });
 
-  it("leaves 'Save the Date' to the countdown section, so there is only one calendar button", () => {
+  it("'Save the Date' fires confetti and opens Google Calendar safely", async () => {
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
     render(<HeroSection />);
-    expect(screen.queryByRole("button", { name: /Save the Date/ })).not.toBeInTheDocument();
-    expect(screen.queryByText(/Google Calendar/)).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: /Save the Date/ }));
+
+    expect(triggerConfetti).toHaveBeenCalledTimes(1);
+    expect(open).toHaveBeenCalledTimes(1);
+    const [url, target, features] = open.mock.calls[0];
+    expect(String(url)).toContain("calendar.google.com");
+    expect(String(url)).toContain("20270116");
+    expect(target).toBe("_blank");
+    expect(features).toBe("noopener,noreferrer");
   });
 
   it("tells visitors to scroll: a 'Scroll Down' button with an arrow", () => {

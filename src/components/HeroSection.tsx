@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { Sparkles, ArrowDown } from "lucide-react";
 import { MonogramBadge } from "./Ornaments";
 import VerseSection from "./VerseSection";
+import { triggerConfetti } from "@/lib/confetti";
+import { generateGoogleCalendarUrl } from "@/lib/calendar";
 
 // Scrolled further than this and the visitor has clearly got the message.
 const HIDE_CUE_AFTER_PX = 80;
@@ -18,6 +20,12 @@ export default function HeroSection() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+
+  const handleSaveTheDate = () => {
+    triggerConfetti();
+    const calendarUrl = generateGoogleCalendarUrl();
+    window.open(calendarUrl, "_blank", "noopener,noreferrer");
+  };
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -150,6 +158,28 @@ export default function HeroSection() {
           >
             Illikkal Convention Center, Kerala
           </a>
+        </motion.div>
+
+        {/* Action Buttons: Save the Date */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 1.35 }}
+          className="flex flex-wrap items-center justify-center gap-3.5 mt-6 [@media(max-height:780px)]:mt-4 w-full sm:w-auto"
+        >
+          {/* Save The Date Celebration Button */}
+          <button
+            onClick={handleSaveTheDate}
+            type="button"
+            className="group relative inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#1B3D2F] via-[#132E22] to-[#0D261A] text-[#FAF7F2] font-medium text-sm tracking-wide shadow-lg shadow-[#132E22]/20 hover:shadow-xl hover:shadow-[#132E22]/30 active:scale-95 transition-all duration-300 border border-[#E5CD8B]/40 hover:border-[#E5CD8B]"
+          >
+            <Sparkles className="w-4 h-4 text-[#E5CD8B] group-hover:rotate-12 transition-transform duration-300" />
+            <span>Save the Date</span>
+            <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E5CD8B] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C5A059]"></span>
+            </span>
+          </button>
         </motion.div>
       </motion.div>
 

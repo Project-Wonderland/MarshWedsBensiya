@@ -24,10 +24,16 @@ export default function HostsSection() {
         </div>
 
         <h2 className="text-3xl md:text-5xl font-serif text-[#132E22] tracking-tight">
-          Love &amp; Gratitude
+          Together in Love &amp; Gratitude
         </h2>
 
         <FloralDivider className="my-3" />
+
+        <p className="text-sm md:text-base text-[#524B42] max-w-xl mx-auto font-sans leading-relaxed">
+          &ldquo;Together with Our families, we invite you to share in our joy as we
+          unite our lives and exchange our vows in the presence of Jehovah and loved
+          ones.&rdquo;
+        </p>
       </motion.div>
 
       {/* Parents Cards Grid */}

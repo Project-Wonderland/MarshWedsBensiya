@@ -90,29 +90,14 @@ describe("CountdownSection", () => {
     expect(triggerGoldenShower).toHaveBeenCalledTimes(1);
   });
 
-  it("'Save the Date' fires confetti and opens a prefilled Google Calendar event safely", () => {
-    vi.setSystemTime(new Date("2026-12-06T10:00:00"));
-    const open = vi.spyOn(window, "open").mockReturnValue(null);
-    render(<CountdownSection />);
-
-    act(() => {
-      screen.getByRole("button", { name: /Save the Date/ }).click();
-    });
-
-    expect(triggerConfetti).toHaveBeenCalledTimes(1);
-    expect(open).toHaveBeenCalledTimes(1);
-    const [url, target, features] = open.mock.calls[0];
-    expect(String(url)).toContain("calendar.google.com");
-    expect(String(url)).toContain("20270116");
-    expect(target).toBe("_blank");
-    expect(features).toBe("noopener,noreferrer");
-    open.mockRestore();
-  });
-
-  it("has no separate 'Google Calendar' link", () => {
+  it("links 'Google Calendar' to a prefilled event in a new tab", () => {
     vi.setSystemTime(new Date("2026-12-06T10:00:00"));
     render(<CountdownSection />);
-    expect(screen.queryByRole("link", { name: /Google Calendar/ })).not.toBeInTheDocument();
-    expect(screen.queryByText("Google Calendar")).not.toBeInTheDocument();
+
+    const link = screen.getByRole("link", { name: /Google Calendar/ });
+    expect(link.getAttribute("href")).toContain("calendar.google.com");
+    expect(link.getAttribute("href")).toContain("20270116");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link.getAttribute("rel")).toContain("noopener");
   });
 });

@@ -8,17 +8,18 @@ describe("HostsSection", () => {
     expect(container.querySelector("section#hosts-section")).toBeInTheDocument();
   });
 
-  it("has the 'Love & Gratitude' heading", () => {
+  it("has the heading and the families message with 'Our' capitalised", () => {
     render(<HostsSection />);
     expect(
-      screen.getByRole("heading", { level: 2, name: "Love & Gratitude" }),
+      screen.getByRole("heading", { level: 2, name: "Together in Love & Gratitude" }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/Together with Our families/)).toBeInTheDocument();
     expect(screen.queryByText(/their families/i)).not.toBeInTheDocument();
   });
 
-  it("does not repeat the Jehovah line from the opening screen", () => {
+  it("spells Jehovah correctly", () => {
     render(<HostsSection />);
-    expect(screen.queryByText(/With Jehovah/)).not.toBeInTheDocument();
+    expect(screen.getByText(/presence of Jehovah and loved ones/)).toBeInTheDocument();
   });
 
   it("introduces the groom's parents", () => {
