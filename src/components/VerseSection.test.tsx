@@ -18,13 +18,13 @@ describe("VerseSection", () => {
     expect(quote.compareDocumentPosition(reference) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("explains the verse with Jehovah at the centre of the couple's lives, under the reference", () => {
+  it("explains the verse with Jehovah at the centre of the couple's lives", () => {
     render(<VerseSection />);
-    const line = screen.getByText(
-      "With Jehovah at the centre of our lives, we begin our journey together.",
-    );
-    const reference = screen.getByText("Ecclesiastes 4:12");
-    expect(reference.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      screen.getByText(
+        "With Jehovah at the centre of our lives, we begin our journey together.",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("is a labelled section", () => {

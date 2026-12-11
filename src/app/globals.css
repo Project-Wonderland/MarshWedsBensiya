@@ -35,54 +35,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Type scale: four roles (display, lead, detail, label) plus the script accent.
-   Sizes only; the font family and colour are chosen where each style is used.
-   Phone / tablet / desktop:  display 40 / 56 / 72,  lead 17 / 20 / 24,
-   detail 14 / 14 / 16,  label 12 / 12 / 13,  script 26 / 36 / 44. */
-@layer components {
-  .type-display {
-    font-size: 2.5rem;
-    line-height: 1;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-  }
-  .type-lead {
-    /* shrinks a little on very narrow phones so the one-line verse never wraps */
-    font-size: clamp(0.875rem, 4.6vw, 1.0625rem);
-    line-height: 1.5;
-    font-style: italic;
-  }
-  .type-detail {
-    font-size: 0.875rem;
-    line-height: 1.5;
-    letter-spacing: 0.02em;
-  }
-  .type-label {
-    font-size: 0.75rem;
-    line-height: 1.5;
-    font-weight: 500;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-  }
-  .type-script {
-    font-size: 1.625rem;
-    line-height: 1;
-    font-style: italic;
-  }
-  @media (min-width: 640px) {
-    .type-display { font-size: 3.5rem; }
-    .type-lead { font-size: 1.25rem; }
-    .type-script { font-size: 2.25rem; }
-  }
-  @media (min-width: 768px) {
-    .type-display { font-size: 4.5rem; }
-    .type-lead { font-size: 1.5rem; }
-    .type-detail { font-size: 1rem; }
-    .type-label { font-size: 0.8125rem; }
-    .type-script { font-size: 2.75rem; }
-  }
-}
-
 /* Luxury Gold Text Gradient */
 .gold-gradient-text {
   background: linear-gradient(135deg, #7A571E 0%, #AA8440 25%, #E5CD8B 50%, #C5A059 75%, #7A571E 100%);
