@@ -15,29 +15,33 @@ describe("HeroSection", () => {
     vi.restoreAllMocks();
   });
 
-  it("greets guests with 'Together with our families' (lower-case 'our')", () => {
-    render(<HeroSection />);
-    expect(screen.getByText("Together with our families")).toBeInTheDocument();
-    expect(screen.queryByText(/their families/i)).not.toBeInTheDocument();
-    expect(screen.queryByText("Together with Our families")).not.toBeInTheDocument();
-  });
-
-  it("invites guests to celebrate 'our wedding'", () => {
+  it("invites guests in one sentence that starts 'Together with our families' (lower-case 'our')", () => {
     render(<HeroSection />);
     expect(
-      screen.getByText("We Joyfully invite you to celebrate our wedding"),
+      screen.getByText(
+        "Together with our families, we joyfully invite you to celebrate our wedding",
+      ),
     ).toBeInTheDocument();
+    expect(screen.queryByText(/their families/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Together with Our families/)).not.toBeInTheDocument();
   });
 
-  it("reads names, then 'Together with our families', then the invitation line", () => {
+  it("keeps the opening screen light: no divider ornaments and no boxed pills", () => {
+    const { container } = render(<HeroSection />);
+    expect(container.querySelector(".glass-card")).not.toBeInTheDocument();
+    expect(container.querySelector("svg path[d^='M12 2C9 6']")).not.toBeInTheDocument();
+  });
+
+  it("reads names, then the invitation sentence, then the date", () => {
     const { container } = render(<HeroSection />);
     const text = container.textContent ?? "";
     const order = [
       "Arun Marshlin",
       "and",
       "Gnana Bensiya",
-      "Together with our families",
-      "We Joyfully invite you to celebrate our wedding",
+      "Together with our families, we joyfully invite you to celebrate our wedding",
+      "Saturday, January 16, 2027",
+      "Illikkal Convention Center, Kerala",
     ].map((s) => text.indexOf(s, text.indexOf("Arun Marshlin")));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -51,15 +55,15 @@ describe("HeroSection", () => {
 
   it("keeps the date and the time each on one line, so '11:30 AM' never splits", () => {
     render(<HeroSection />);
-    const date = screen.getByText("Saturday, January 16, 2027 -");
-    const time = screen.getByText("Time: 11:30 AM");
+    const date = screen.getByText("Saturday, January 16, 2027");
+    const time = screen.getByText("11:30 AM");
     expect(date).toHaveClass("whitespace-nowrap");
     expect(time).toHaveClass("whitespace-nowrap");
     // they are siblings, so the browser may wrap between them but never inside either
     expect(date.parentElement).toBe(time.parentElement);
   });
 
-  it("links the venue pill to Google Maps in a new tab", () => {
+  it("links the venue line to Google Maps in a new tab", () => {
     render(<HeroSection />);
     const link = screen.getByRole("link", { name: /Illikkal Convention Center, Kerala/ });
     expect(link).toHaveAttribute("href", "https://maps.app.goo.gl/egGVsMvbf6EXfVQk6?g_st=ac");

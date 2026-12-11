@@ -68,7 +68,7 @@ describe("Home page (whole invitation)", () => {
     const order = [
       "A threefold cord cannot quickly be torn apart", // opening verse
       "Together with our families", // hero
-      "Together in Love & Gratitude", // hosts
+      "Love & Gratitude", // hosts
       "Until We Say", // countdown
       "Our Day", // timeline
       "Wedding Venue", // venue

@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Calendar, MapPin, ArrowDown } from "lucide-react";
-import { MonogramBadge, FloralDivider } from "./Ornaments";
+import { ArrowDown } from "lucide-react";
+import { MonogramBadge } from "./Ornaments";
 import VerseSection from "./VerseSection";
 
 // Scrolled further than this and the visitor has clearly got the message.
@@ -65,13 +65,13 @@ export default function HeroSection() {
         initial={{ opacity: 0, scale: 0.6, y: -20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-2 md:mt-4 mb-4 md:mb-8 [@media(max-height:780px)]:mt-2 [@media(max-height:780px)]:mb-3"
+        className="mt-2 md:mt-4 mb-6 [@media(max-height:780px)]:mt-2 [@media(max-height:780px)]:mb-4"
       >
         <MonogramBadge />
       </motion.div>
 
       {/* Opening verse: the first words guests read, above the names */}
-      <VerseSection className="z-10 mb-6 md:mb-8 [@media(max-height:780px)]:mb-4" />
+      <VerseSection className="z-10 mb-10 md:mb-12 [@media(max-height:780px)]:mb-4" />
 
       {/* Grand Envelope / Matrimony Content Reveal */}
       <motion.div
@@ -81,13 +81,13 @@ export default function HeroSection() {
         className="max-w-2xl mx-auto my-auto flex flex-col items-center z-10 w-full px-2"
       >
         {/* Couple Names - Grand Typography */}
-        <div className="mt-0 mb-3 md:mb-4 flex flex-col items-center">
+        <div className="mt-0 mb-6 [@media(max-height:780px)]:mb-4 flex flex-col items-center">
           {/* Groom's Name */}
           <motion.h2
             initial={{ opacity: 0, y: 25, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1.1, delay: 0.4, ease: "easeOut" }}
-            className="text-4xl sm:text-6xl md:text-7xl font-serif font-normal text-[#132E22] tracking-tight leading-none"
+            className="type-display font-serif text-[#132E22]"
           >
             Arun Marshlin
           </motion.h2>
@@ -100,7 +100,7 @@ export default function HeroSection() {
             className="my-1 sm:my-2 flex items-center justify-center gap-3"
           >
             <span className="w-8 sm:w-16 h-[1px] bg-gradient-to-r from-transparent to-[#C5A059]/80" />
-            <span className="font-script text-3xl sm:text-4xl md:text-5xl text-[#C5A059] italic px-2">
+            <span className="type-script font-script text-[#C5A059] px-2">
               and
             </span>
             <span className="w-8 sm:w-16 h-[1px] bg-gradient-to-l from-transparent to-[#C5A059]/80" />
@@ -111,68 +111,46 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 25, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1.1, delay: 0.7, ease: "easeOut" }}
-            className="text-4xl sm:text-6xl md:text-7xl font-serif font-normal text-[#132E22] tracking-tight leading-none"
+            className="type-display font-serif text-[#132E22]"
           >
             Gnana Bensiya
           </motion.h1>
         </div>
 
-        {/* Intro Tagline */}
-        <motion.div
+        {/* Invitation: one sentence, so the eye reads names, then who invites, then when */}
+        <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.95 }}
-          className="flex items-center gap-2 mt-2 mb-3"
+          className="type-lead font-serif text-[#132E22] max-w-sm sm:max-w-md md:max-w-xl mb-6 [@media(max-height:780px)]:mb-4 text-balance"
         >
-          <span className="h-[1px] w-6 bg-[#C5A059]/60" />
-          <p className="text-xs sm:text-sm uppercase tracking-[0.3em] text-[#7A571E] font-medium font-sans">
-            Together with our families
-          </p>
-          <span className="h-[1px] w-6 bg-[#C5A059]/60" />
-        </motion.div>
-
-        {/* Invitation line */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.1 }}
-          className="text-sm md:text-base text-[#4A453F] max-w-md font-sans italic font-light mb-2 leading-relaxed"
-        >
-          We Joyfully invite you to celebrate our wedding
+          Together with our families, we joyfully invite you to celebrate our wedding
         </motion.p>
 
-        <FloralDivider className="my-3 md:my-5" />
-
-        {/* Wedding Date & Place Pill Cards */}
+        {/* Date, time and place: plain text, no boxes */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1.15 }}
-          className="grid grid-cols-1 sm:grid-cols-2 items-stretch gap-2.5 sm:gap-4 my-2 w-full max-w-xl text-xs sm:text-sm text-[#132E22]"
+          className="flex flex-col items-center gap-2 text-[#132E22]"
         >
-          <div className="flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-full glass-card border border-[#C5A059]/40 shadow-sm">
-            <Calendar className="w-4 h-4 text-[#AA8440]" />
-            {/* Date and time are each kept whole; the time drops to its own line only if space runs out */}
-            <span className="font-medium tracking-wide text-center">
-              <span className="whitespace-nowrap">Saturday, January 16, 2027 -</span>{" "}
-              <span className="whitespace-nowrap">Time: 11:30 AM</span>
-            </span>
-          </div>
+          {/* Date and time are each kept whole; the time drops to its own line only if space runs out */}
+          <p className="type-detail font-medium">
+            <span className="whitespace-nowrap">Saturday, January 16, 2027</span>
+            <span aria-hidden="true" className="mx-2 text-[#C5A059]">&middot;</span>
+            <span className="whitespace-nowrap">11:30 AM</span>
+          </p>
 
           <a
             href="https://maps.app.goo.gl/egGVsMvbf6EXfVQk6?g_st=ac"
             target="_blank"
             rel="noopener noreferrer"
             title="Open Illikkal Convention Center on Google Maps"
-            className="flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-full glass-card border border-[#C5A059]/40 shadow-sm hover:border-[#C5A059] hover:bg-[#FAF7F2] transition-all hover:scale-105 active:scale-95 cursor-pointer text-[#132E22] group"
+            className="type-detail text-[#85642B] hover:text-[#132E22] underline decoration-[#C5A059]/50 underline-offset-4 transition-colors"
           >
-            <MapPin className="w-4 h-4 text-[#AA8440] group-hover:text-[#132E22] transition-colors" />
-            <span className="font-medium tracking-wide text-center">
-              Illikkal Convention Center, Kerala
-            </span>
+            Illikkal Convention Center, Kerala
           </a>
         </motion.div>
-
       </motion.div>
 
       {/* Scroll Down Indicator */}
@@ -201,7 +179,7 @@ export default function HeroSection() {
         }`}
         onClick={() => scrollToSection("hosts-section")}
       >
-        <span className="text-xs sm:text-sm tracking-[0.3em] uppercase font-sans font-semibold">
+        <span className="type-label font-sans">
           Scroll Down
         </span>
         {/* The arrow hops up and down so visitors notice there is more to see */}

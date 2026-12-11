@@ -28,8 +28,6 @@ export default function HostsSection() {
         </h2>
 
         <FloralDivider className="my-3" />
-
-        
       </motion.div>
 
       {/* Parents Cards Grid */}
