@@ -51,7 +51,7 @@ export default function HostsSection() {
         <FloralDivider className="my-4.5" />
 
         <p className="text-[15px] sm:text-base md:text-[1.12rem] text-[#453D34] max-w-2xl mx-auto font-serif italic leading-[1.68] text-balance">
-          &ldquo;With heartfelt gratitude to Jehovah and appreciation for the love of our families.&rdquo;
+          With heartfelt gratitude to Jehovah and appreciation for the love of our families.
         </p>
       </motion.div>
 
@@ -95,7 +95,7 @@ export default function HostsSection() {
             </div>
 
             <p className="text-[15px] sm:text-base text-[#4A4137] font-serif italic leading-relaxed mb-3.5 max-w-[19rem] mx-auto text-balance">
-              With heartfelt joy, invite you to celebrate the wedding of their
+              With immense joy, invite you to celebrate the wedding of their
               beloved son
             </p>
 
@@ -128,7 +128,7 @@ export default function HostsSection() {
             </span>
 
             <h3 className="text-[2rem] md:text-[2.35rem] font-serif font-normal text-[#132E22] leading-[1.18] tracking-[0.015em]">
-              Vincent Paulraj
+              Vincent Paul raj
               <span className="block my-1.5 text-3xl md:text-[2.2rem] font-script gold-gradient-text leading-none">
                 &amp;
               </span>
@@ -147,7 +147,7 @@ export default function HostsSection() {
             </div>
 
             <p className="text-[15px] sm:text-base text-[#4A4137] font-serif italic leading-relaxed mb-3.5 max-w-[19rem] mx-auto text-balance">
-              With warm blessings, cordially invite you to celebrate the wedding
+              Cordially invite you to celebrate the wedding
               of their beloved daughter
             </p>
 
