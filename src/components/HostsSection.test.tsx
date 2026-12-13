@@ -38,7 +38,7 @@ describe("HostsSection", () => {
     render(<HostsSection />);
     expect(screen.getByText("Bride's Parents")).toBeInTheDocument();
     const card = screen.getByText("Bride's Parents").closest(".glass-card") as HTMLElement;
-    expect(card).toHaveTextContent("Vincent Paulraj");
+    expect(card).toHaveTextContent("Vincent Paul Raj");
     expect(card).toHaveTextContent("Prakasi");
     expect(card).toHaveTextContent(
       "With warm blessings, cordially invite you to celebrate the wedding of their beloved daughter",

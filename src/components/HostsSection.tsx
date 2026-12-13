@@ -128,7 +128,7 @@ export default function HostsSection() {
             </span>
 
             <h3 className="text-[2rem] md:text-[2.35rem] font-serif font-normal text-[#132E22] leading-[1.18] tracking-[0.015em]">
-              Vincent Paul raj
+              Vincent Paul Raj
               <span className="block my-1.5 text-3xl md:text-[2.2rem] font-script gold-gradient-text leading-none">
                 &amp;
               </span>
