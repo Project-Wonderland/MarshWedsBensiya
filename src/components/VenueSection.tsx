@@ -5,47 +5,75 @@ import { motion } from "framer-motion";
 import { MapPin, ExternalLink, Copy, Check } from "lucide-react";
 import { CornerFlourish, FloralDivider, SectionEyebrow } from "./Ornaments";
 
-function ArchitecturalPavilionMark() {
+// Hanging blossoms for the flower pergola (x, bloom centre y, bloom radius).
+const PERGOLA_VINES = [
+  { x: 46, cy: 58, r: 3.2 },
+  { x: 60, cy: 72, r: 3.4 },
+  { x: 74, cy: 50, r: 3 },
+  { x: 86, cy: 66, r: 3.4 },
+  { x: 100, cy: 56, r: 3.2 },
+  { x: 114, cy: 46, r: 3 },
+];
+
+const PERGOLA_LEAVES = [
+  { cx: 50, cy: 42, rot: 30 },
+  { cx: 56, cy: 56, rot: -30 },
+  { cx: 78, cy: 40, rot: -30 },
+  { cx: 82, cy: 52, rot: 30 },
+  { cx: 104, cy: 44, rot: 30 },
+  { cx: 110, cy: 38, rot: -30 },
+];
+
+function FlowerPergolaMark() {
   return (
     <svg
-      viewBox="0 0 180 120"
+      viewBox="0 0 160 112"
       className="w-36 sm:w-44 h-auto text-[#B58D3E] mx-auto md:mx-0 shrink-0"
       fill="none"
       aria-hidden="true"
     >
-      {/* Delicate arched architectural sanctuary frame */}
-      <path
-        d="M24 106 V58 C24 26 52 10 90 10 C128 10 156 26 156 58 V106"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeOpacity="0.82"
-      />
-      <path
-        d="M34 106 V60 C34 34 58 20 90 20 C122 20 146 34 146 60 V106"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        strokeOpacity="0.48"
-      />
-      {/* Classic columns & pediments */}
-      <line x1="16" y1="106" x2="164" y2="106" stroke="currentColor" strokeWidth="1.25" strokeOpacity="0.85" />
-      <line x1="54" y1="64" x2="54" y2="106" stroke="currentColor" strokeWidth="0.95" strokeOpacity="0.58" />
-      <line x1="126" y1="64" x2="126" y2="106" stroke="currentColor" strokeWidth="0.95" strokeOpacity="0.58" />
-      {/* Center lantern star & botanical emerald olive spray */}
-      <path
-        d="M90 36 L92.6 43 L99.5 45.5 L92.6 48 L90 55 L87.4 48 L80.5 45.5 L87.4 43 Z"
-        fill="currentColor"
-        fillOpacity="0.68"
-      />
-      <path
-        d="M62 88 C74 82 84 82 90 88 C96 82 106 82 118 88"
-        stroke="#2B563F"
-        strokeWidth="1.05"
-        strokeOpacity="0.8"
-        strokeLinecap="round"
-      />
-      <ellipse cx="74" cy="83" rx="6" ry="2.5" fill="#2B563F" fillOpacity="0.55" transform="rotate(-18 74 83)" />
-      <ellipse cx="106" cy="83" rx="6" ry="2.5" fill="#2B563F" fillOpacity="0.55" transform="rotate(18 106 83)" />
-      <circle cx="90" cy="88" r="2.3" fill="currentColor" fillOpacity="0.9" />
+      {/* Stepped platform */}
+      <rect x="8" y="103" width="144" height="5" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.85" />
+      <rect x="18" y="98" width="124" height="5" stroke="currentColor" strokeWidth="1" strokeOpacity="0.8" />
+
+      {/* Posts, top beam and rafter ends */}
+      <g stroke="currentColor" strokeWidth="1" strokeOpacity="0.85" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="30" y="30" width="6" height="68" />
+        <rect x="124" y="30" width="6" height="68" />
+        <rect x="24" y="24" width="112" height="6" strokeWidth="1.2" />
+        <path d="M40 24 V18 M56 24 V18 M72 24 V18 M88 24 V18 M104 24 V18 M120 24 V18" strokeOpacity="0.7" />
+      </g>
+
+      {/* Hanging vines */}
+      <g stroke="currentColor" strokeWidth="0.9" strokeOpacity="0.7" strokeLinecap="round">
+        {PERGOLA_VINES.map((v) => (
+          <line key={v.x} x1={v.x} y1="30" x2={v.x} y2={v.cy - v.r} />
+        ))}
+      </g>
+      <g fill="#2B563F" fillOpacity="0.55">
+        {PERGOLA_LEAVES.map((l, i) => (
+          <ellipse
+            key={i}
+            cx={l.cx}
+            cy={l.cy}
+            rx="3.6"
+            ry="1.5"
+            transform={`rotate(${l.rot} ${l.cx} ${l.cy})`}
+          />
+        ))}
+      </g>
+
+      {/* Blossoms */}
+      <g stroke="currentColor" strokeWidth="0.9" strokeOpacity="0.9">
+        {PERGOLA_VINES.map((v) => (
+          <circle key={v.x} cx={v.x} cy={v.cy} r={v.r} />
+        ))}
+      </g>
+      <g fill="currentColor" fillOpacity="0.85">
+        {PERGOLA_VINES.map((v) => (
+          <circle key={v.x} cx={v.x} cy={v.cy} r="0.9" />
+        ))}
+      </g>
     </svg>
   );
 }
@@ -127,7 +155,7 @@ export default function VenueSection() {
                 </p>
               </div>
 
-              <ArchitecturalPavilionMark />
+              <FlowerPergolaMark />
             </div>
 
             {/* Action Buttons */}

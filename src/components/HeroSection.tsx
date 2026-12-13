@@ -172,7 +172,7 @@ export default function HeroSection() {
         </div>
 
         {/* Unboxed Families Eyebrow */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
@@ -183,10 +183,10 @@ export default function HeroSection() {
             Together with our families
           </p>
           <span aria-hidden="true" className="h-[1px] w-5 sm:w-12 shrink-0 bg-gradient-to-l from-transparent to-[#B89042]/85" />
-        </motion.div>
+        </motion.div> */}
 
         {/* Graceful Wedding Invitation Line */}
-        <motion.p
+        {/* <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9, delay: 0.95 }}
@@ -194,7 +194,7 @@ export default function HeroSection() {
         >
           With immense joy and grateful hearts, we cordially invite you to
           celebrate the beginning of our beautiful journey together.
-        </motion.p>
+        </motion.p> */}
 
         <FloralDivider className="my-3 md:my-4" />
 
