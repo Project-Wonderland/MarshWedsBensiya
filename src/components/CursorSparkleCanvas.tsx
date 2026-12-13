@@ -96,19 +96,24 @@ export default function CursorSparkleCanvas() {
     const state = createPointerSparkleState();
     let rafId: number | null = null;
     let lastTs = 0;
-    let width = window.innerWidth;
-    let height = window.innerHeight;
+    let width = canvas.clientWidth || window.innerWidth;
+    let height = canvas.clientHeight || window.innerHeight;
 
-    const resize = () => {
+    const resize = (force = false) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const nextWidth = canvas.clientWidth || window.innerWidth;
+      const nextHeight = canvas.clientHeight || window.innerHeight;
+      // Skip the bitmap reset (it clears the canvas) when only the phone's address bar moved.
+      if (!force && nextWidth === width && nextHeight === height) return;
+      width = nextWidth;
+      height = nextHeight;
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+    const onResize = () => resize();
 
-    resize();
+    resize(true);
 
     const drawShootingStar = () => {
       const pts = state.trail;
@@ -238,7 +243,7 @@ export default function CursorSparkleCanvas() {
       state.hasCursor = false;
     };
 
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
     window.addEventListener("blur", handlePointerLeave);
@@ -246,7 +251,7 @@ export default function CursorSparkleCanvas() {
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("blur", handlePointerLeave);
@@ -259,7 +264,7 @@ export default function CursorSparkleCanvas() {
       ref={canvasRef}
       aria-hidden="true"
       data-testid="cursor-sparkle-canvas"
-      className="fixed inset-0 w-full h-full pointer-events-none z-[120]"
+      className="fixed left-0 top-0 w-full h-[100lvh] pointer-events-none z-[120]"
     />
   );
 }

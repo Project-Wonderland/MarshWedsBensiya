@@ -138,14 +138,20 @@ export default function BotanicalCanvas({
     if (!ctx) return;
 
     const dpr = 1;
-    const resize = () => {
-      width = canvas.clientWidth || window.innerWidth;
-      height = canvas.clientHeight || window.innerHeight;
+    const resize = (force = false) => {
+      const nextWidth = canvas.clientWidth || window.innerWidth;
+      const nextHeight = canvas.clientHeight || window.innerHeight;
+      // Phones fire "resize" whenever the address bar shows/hides while scrolling. Resetting the
+      // bitmap clears it (a visible flash), so only do it when the canvas box really changed.
+      if (!force && nextWidth === width && nextHeight === height) return;
+      width = nextWidth;
+      height = nextHeight;
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    resize();
+    const onResize = () => resize();
+    resize(true);
 
     let petals = createInitialPetals(budget, { width, height }, seed);
     const pointer: PointerState = { x: -999, y: -999, vx: 0, vy: 0, active: false };
@@ -183,7 +189,7 @@ export default function BotanicalCanvas({
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerleave", onPointerLeave, { passive: true });
-    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -222,7 +228,7 @@ export default function BotanicalCanvas({
       if (pointerTimeout) clearTimeout(pointerTimeout);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
     };
   }, [density, seed, effectivePaused]);
 

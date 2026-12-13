@@ -37,8 +37,10 @@ export default function HeroSection() {
     }
   };
 
+  // min-h uses svh (not dvh): dvh changes every time a phone's address bar shows/hides,
+  // which re-flows the whole page mid-scroll.
   return (
-    <section className="relative min-h-[100dvh] flex flex-col items-center justify-between px-4 sm:px-6 pt-5 pb-28 md:pt-7 [@media(max-height:780px)]:pt-3 [@media(max-height:780px)]:pb-24 overflow-hidden text-center">
+    <section className="relative min-h-[100svh] flex flex-col items-center justify-between px-4 sm:px-6 pt-5 pb-28 md:pt-7 [@media(max-height:780px)]:pt-3 [@media(max-height:780px)]:pb-24 overflow-hidden text-center">
       {/* Subtle archival champagne aura & silk vignette */}
       <div
         aria-hidden="true"

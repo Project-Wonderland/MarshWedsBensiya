@@ -20,7 +20,7 @@ export default function Home() {
         density="ambient"
         seed={20270116}
         waitForOpen
-        className="fixed inset-0 w-full h-full z-0 opacity-80"
+        className="fixed left-0 top-0 w-full h-[100lvh] z-0 opacity-80"
       />
 
       {/* Interactive shooting-star cursor tail & 360° click glitter blasts */}
