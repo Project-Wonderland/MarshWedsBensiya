@@ -10,6 +10,7 @@ import {
 import VerseSection from "./VerseSection";
 import { triggerConfetti } from "@/lib/confetti";
 import { generateGoogleCalendarUrl } from "@/lib/calendar";
+import { SHOW_FLORAL_ART } from "@/lib/features";
 
 // Scrolled further than this and the visitor has clearly got the message.
 const HIDE_CUE_AFTER_PX = 80;
@@ -78,6 +79,8 @@ export default function HeroSection() {
         <span className="w-2 h-2 rotate-45 bg-[#FAF7F0] border border-[#C5A059]/70" />
       </div>
 
+      {SHOW_FLORAL_ART && (
+      <>
       {/* Couture 4-Corner Cream, Emerald & Gold Magnolia Floral Frame Garlands */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -115,6 +118,8 @@ export default function HeroSection() {
         referrerPolicy="no-referrer"
         className="pointer-events-none select-none absolute bottom-1 right-1 sm:bottom-2 sm:right-2 md:bottom-3 md:right-3 lg:bottom-4 lg:right-4 w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 lg:w-76 lg:h-76 xl:w-[21rem] xl:h-[21rem] object-contain -scale-x-100 drop-shadow-[0_4px_10px_rgba(19,46,34,0.08)] z-0"
       />
+      </>
+      )}
 
       {/* Top Botanical Monogram Crest */}
       <motion.div

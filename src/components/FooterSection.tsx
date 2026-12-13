@@ -1,6 +1,7 @@
 "use client";
 
 import { Heart, ArrowUp } from "lucide-react";
+import { SHOW_FLORAL_ART } from "@/lib/features";
 import {
   FloralDivider,
   MonogramBadge,
@@ -28,6 +29,8 @@ export default function FooterSection() {
         className="pointer-events-none absolute inset-x-[17px] bottom-[17px] top-[17px] sm:inset-x-[26px] sm:bottom-[26px] sm:top-[22px] md:inset-x-[31px] lg:inset-x-[40px] lg:bottom-[32px] border-x border-b border-[#C5A059]/25 rounded-b-[1px] z-0"
       />
 
+      {SHOW_FLORAL_ART && (
+      <>
       {/* Matching Cream, Emerald & Gold Magnolia Bottom Corner Garlands */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -47,6 +50,8 @@ export default function FooterSection() {
         referrerPolicy="no-referrer"
         className="pointer-events-none select-none absolute bottom-1 right-1 sm:bottom-2 sm:right-2 md:bottom-3 md:right-3 lg:bottom-4 lg:right-4 w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 xl:w-80 xl:h-80 object-contain -scale-x-100 drop-shadow-[0_4px_10px_rgba(19,46,34,0.08)] z-0"
       />
+      </>
+      )}
 
       <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
         <MonogramBadge className="mb-6" />

@@ -1,3 +1,4 @@
+import { SHOW_FLORAL_ART } from "@/lib/features";
 import styles from "./envelope.module.css";
 
 // Luxury smooth velvety emerald wedding envelope adorned with cream & gold magnolia florals
@@ -49,12 +50,12 @@ export function EnvelopePocket() {
     <div className={styles.pocketStage} aria-hidden="true">
       {/* Right folded smooth velvet wing with cream & gold magnolia floral accent */}
       <div className={styles.wingRight}>
-        <div className={styles.floralRight} />
+        {SHOW_FLORAL_ART && <div className={styles.floralRight} />}
       </div>
 
       {/* Left folded smooth velvet wing with lush cream & gold magnolia bouquet */}
       <div className={styles.wingLeft}>
-        <div className={styles.floralLeft} />
+        {SHOW_FLORAL_ART && <div className={styles.floralLeft} />}
       </div>
 
       {/* Soft realistic cast shadow directly beneath the overlapping bottom fold */}
@@ -215,7 +216,7 @@ export function FlapInner() {
   return (
     <div className={styles.flapInnerWrap} aria-hidden="true">
       <div className={styles.flapInnerPaper}>
-        <div className={styles.flapInnerFloral} />
+        {SHOW_FLORAL_ART && <div className={styles.flapInnerFloral} />}
       </div>
       <svg
         viewBox="0 0 700 292"
