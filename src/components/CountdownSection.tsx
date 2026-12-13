@@ -41,8 +41,8 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
           className="absolute bottom-2.5 right-2.5 w-2 h-2 border-b border-r border-[#E5CD8B]/60"
         />
 
-        {/* Tabular Champagne-Gold Numeral Value */}
-        <span className="font-serif tabular-nums text-3xl sm:text-5xl md:text-[3.65rem] font-normal text-[#F4E2B0] tracking-tight leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]">
+        {/* Lining + tabular Champagne-Gold Numeral Value (all digits share one height) */}
+        <span className="font-serif lining-nums tabular-nums text-3xl sm:text-5xl md:text-[3.65rem] font-normal text-[#F4E2B0] tracking-tight leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]">
           {formattedValue}
         </span>
       </div>
@@ -119,7 +119,7 @@ export default function CountdownSection() {
 
         <p className="text-[15px] sm:text-base md:text-[1.12rem] text-[#453D34] max-w-xl mx-auto font-serif italic mb-11 md:mb-13 leading-[1.68] text-balance">
           Each passing moment draws us nearer to the day our two lives become
-          one. Your presence and blessings will make this celebration truly
+          one. Your presence will make this celebration truly
           unforgettable.
         </p>
 

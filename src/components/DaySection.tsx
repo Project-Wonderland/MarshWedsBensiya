@@ -13,7 +13,7 @@ const EVENTS = [
   {
     time: "11:30 AM",
     title: "Wedding & Ring Exchange",
-    note: "We kindly invite you to be seated by 11:15 AM as our ceremony begins.",
+    note: "We kindly invite you to be seated by 11:15 AM",
     place: "Illikkal Convention Center",
     extra: "Dress code · Elegant and Modest",
   },
@@ -26,7 +26,7 @@ const EVENTS = [
   {
     time: "1:00 PM",
     title: "Wedding Feast",
-    note: "A celebratory luncheon shared in love and gratitude with our dear guests.",
+    note: "A celebratory lunch shared with our dear guests.",
     place: "Illikkal Convention Center",
   },
 ];

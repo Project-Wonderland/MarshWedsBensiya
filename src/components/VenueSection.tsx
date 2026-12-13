@@ -120,7 +120,7 @@ export default function VenueSection() {
           <FloralDivider className="my-4.5" />
 
           <p className="text-[15px] sm:text-base md:text-[1.12rem] text-[#453D34] max-w-xl mx-auto font-serif italic leading-[1.68] text-balance">
-            Your presence and blessings would make our special day even more
+            Your presence would make our special day even more
             memorable as we begin this beautiful new chapter of life.
           </p>
         </motion.div>

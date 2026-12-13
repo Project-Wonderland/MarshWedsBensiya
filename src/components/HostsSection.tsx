@@ -51,9 +51,7 @@ export default function HostsSection() {
         <FloralDivider className="my-4.5" />
 
         <p className="text-[15px] sm:text-base md:text-[1.12rem] text-[#453D34] max-w-2xl mx-auto font-serif italic leading-[1.68] text-balance">
-          &ldquo;Together with Our families, we invite you to share in our joy
-          and gratitude as we unite our lives and exchange our vows in the
-          presence of Jehovah and loved ones.&rdquo;
+          &ldquo;With heartfelt gratitude to Jehovah and appreciation for the love of our families.&rdquo;
         </p>
       </motion.div>
 
