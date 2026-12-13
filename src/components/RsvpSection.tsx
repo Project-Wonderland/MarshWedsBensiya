@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Heart,
@@ -39,24 +39,23 @@ const DEFAULT_BLESSINGS: Blessing[] = [
   },
 ];
 
+function loadInitialBlessings(): Blessing[] {
+  if (typeof window === "undefined") return DEFAULT_BLESSINGS;
+  try {
+    const stored = localStorage.getItem("gnana_arun_blessings");
+    return stored ? (JSON.parse(stored) as Blessing[]) : DEFAULT_BLESSINGS;
+  } catch {
+    return DEFAULT_BLESSINGS;
+  }
+}
+
 export default function RsvpSection() {
   const [name, setName] = useState("");
   const [attendance, setAttendance] = useState("attending");
   const [message, setMessage] = useState("");
-  const [blessings, setBlessings] = useState<Blessing[]>(DEFAULT_BLESSINGS);
+  const [blessings, setBlessings] = useState<Blessing[]>(loadInitialBlessings);
   const [submitted, setSubmitted] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem("gnana_arun_blessings");
-      if (stored) {
-        setBlessings(JSON.parse(stored));
-      }
-    } catch {
-      // LocalStorage error handled
-    }
-  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

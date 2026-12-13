@@ -5,27 +5,27 @@
   --font-script: var(--font-script), "Brush Script MT", cursive;
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --color-cream-50: #FCFAF7;
-  --color-cream-100: #FAF7F2;
-  --color-cream-200: #F3ECE2;
-  --color-cream-300: #E7DACB;
-  
-  --color-emerald-deep: #0D261A;
+  --color-cream-50: #FFFDF9;
+  --color-cream-100: #FAF6EE;
+  --color-cream-200: #F2EADB;
+  --color-cream-300: #E4D6BE;
+
+  --color-emerald-deep: #0B2016;
   --color-emerald-900: #132E22;
-  --color-emerald-800: #1B3D2F;
-  --color-emerald-700: #265542;
+  --color-emerald-800: #1B3F2E;
+  --color-emerald-700: #265640;
   --color-emerald-100: #E6EFEA;
-  
-  --color-gold-300: #E5CD8B;
-  --color-gold-400: #D8B767;
+
+  --color-gold-300: #EFE0AE;
+  --color-gold-400: #DCBC6D;
   --color-gold-500: #C5A059;
-  --color-gold-600: #AA8440;
-  --color-gold-700: #85642B;
+  --color-gold-600: #9E7831;
+  --color-gold-700: #7B5C24;
 }
 
 :root {
-  --background: #FAF7F2;
-  --foreground: #222222;
+  --background: #FAF6EE;
+  --foreground: #2A241E;
 }
 
 body {
@@ -33,21 +33,37 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
-/* Luxury Gold Text Gradient */
+/* Tactile warm alabaster cotton-paper canvas */
+.paper-canvas {
+  background-color: #FAF6EE;
+  background-image:
+    radial-gradient(ellipse 92% 52% at 50% 0%, rgba(255, 253, 249, 0.98) 0%, rgba(250, 246, 238, 0.56) 58%, rgba(239, 230, 214, 0.58) 100%),
+    linear-gradient(180deg, #FDFBF6 0%, #FAF6EE 48%, #F3EBDC 100%);
+}
+
+/* Burnished Champagne Gold Foil Typographic Gradient */
 .gold-gradient-text {
-  background: linear-gradient(135deg, #7A571E 0%, #AA8440 25%, #E5CD8B 50%, #C5A059 75%, #7A571E 100%);
+  background: linear-gradient(
+    135deg,
+    #73531D 0%,
+    #A37C34 26%,
+    #DFC37A 52%,
+    #9C762F 76%,
+    #6B4D1A 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-gradient-shimmer {
-  background: linear-gradient(90deg, #AA8440 0%, #F5E1A4 50%, #AA8440 100%);
+  background: linear-gradient(90deg, #98732F 0%, #F1E1AE 50%, #98732F 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shine 4s linear infinite;
+  animation: shine 6s linear infinite;
 }
 
 @keyframes shine {
@@ -56,25 +72,118 @@ body {
   }
 }
 
-/* Subtle Golden Border Glow */
-.gold-border-glow {
-  border: 1px solid rgba(197, 160, 89, 0.35);
-  box-shadow: 0 4px 25px -4px rgba(197, 160, 89, 0.15);
-}
-
-/* Glass Card */
+/* Archival Letterpress Stationery Card (keeps .glass-card class for compatibility) */
 .glass-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(197, 160, 89, 0.25);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 254, 251, 0.99) 0%,
+    rgba(251, 246, 237, 0.97) 100%
+  );
+  border: 1px solid rgba(197, 160, 89, 0.46);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.98) inset,
+    0 18px 42px -20px rgba(19, 46, 34, 0.16),
+    0 4px 12px -4px rgba(133, 100, 43, 0.1);
 }
 
 .glass-card-dark {
-  background: rgba(19, 46, 34, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(229, 205, 139, 0.3);
+  background: linear-gradient(160deg, #1E4432 0%, #132E22 54%, #0B1F15 100%);
+  border: 1px solid rgba(226, 200, 134, 0.52);
+  box-shadow:
+    0 1px 0 rgba(246, 229, 181, 0.24) inset,
+    0 16px 32px -14px rgba(11, 31, 21, 0.52),
+    0 4px 10px -4px rgba(11, 31, 21, 0.25);
+}
+
+/* Inset engraved gold double-hairline for luxury stationery plaques */
+.stationery-inset {
+  position: relative;
+}
+
+.stationery-inset::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Luxury Primary & Secondary Interactive Buttons */
+.btn-emerald-luxury {
+  background: linear-gradient(135deg, #1F4634 0%, #132E22 52%, #0B2016 100%);
+  color: #FAF6EE;
+  border: 1px solid rgba(229, 205, 139, 0.56);
+  box-shadow:
+    0 1px 0 rgba(245, 227, 179, 0.22) inset,
+    0 12px 26px -10px rgba(11, 32, 22, 0.46);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.btn-emerald-luxury:hover {
+  transform: translateY(-1px);
+  border-color: rgba(239, 220, 164, 0.88);
+  box-shadow:
+    0 1px 0 rgba(245, 227, 179, 0.32) inset,
+    0 16px 32px -10px rgba(11, 32, 22, 0.56);
+}
+
+.btn-emerald-luxury:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-ivory-luxury {
+  background: linear-gradient(180deg, #FFFDF9 0%, #F6EFE2 100%);
+  color: #132E22;
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 6px 18px -10px rgba(123, 92, 36, 0.28);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-ivory-luxury:hover {
+  transform: translateY(-1px);
+  border-color: rgba(158, 120, 49, 0.85);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.98) inset,
+    0 10px 24px -10px rgba(123, 92, 36, 0.36);
+}
+
+.btn-ivory-luxury:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Delicate Audio Equalizer Wave */
+@keyframes gentleEqualizer {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-bar {
+  transform-origin: bottom;
+  will-change: transform;
+  contain: layout style paint;
+  animation: gentleEqualizer 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-gradient-shimmer,
+  .audio-bar {
+    animation: none;
+  }
 }
 
 /* Custom Scrollbar */
@@ -82,13 +191,12 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF7F2;
+  background: #FAF7F0;
 }
 ::-webkit-scrollbar-thumb {
   background: #D8B767;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #AA8440;
+  background: #A5803B;
 }
-

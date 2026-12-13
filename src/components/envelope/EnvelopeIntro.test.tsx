@@ -220,6 +220,18 @@ describe("EnvelopeIntro: when the visitor clicks the seal", () => {
     window.removeEventListener(INVITATION_OPEN_EVENT, opened);
   });
 
+  it("also opens when the visitor clicks the 'Press here' prompt beneath the seal", async () => {
+    const opened = vi.fn();
+    window.addEventListener(INVITATION_OPEN_EVENT, opened);
+    render(<EnvelopeIntro />);
+
+    await userEvent.click(screen.getByText("Press here"));
+
+    expect(opened).toHaveBeenCalledTimes(1);
+    expect(timelines()).toHaveLength(1);
+    window.removeEventListener(INVITATION_OPEN_EVENT, opened);
+  });
+
   it("stops the press indicator bobbing", async () => {
     render(<EnvelopeIntro />);
     const bob = tweens().find((t) => t.vars.yoyo);
@@ -298,6 +310,33 @@ describe("EnvelopeIntro: when the visitor clicks the seal", () => {
     });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(document.documentElement.style.overflow).toBe("");
+  });
+
+  it("still opens cleanly when history.scrollRestoration throws in a restricted iframe", async () => {
+    const desc = Object.getOwnPropertyDescriptor(window.history, "scrollRestoration");
+    Object.defineProperty(window.history, "scrollRestoration", {
+      configurable: true,
+      get: () => "auto",
+      set: () => {
+        throw new Error("SecurityError");
+      },
+    });
+    try {
+      render(<EnvelopeIntro />);
+      await userEvent.click(openSeal());
+      expect(timelines()).toHaveLength(1);
+
+      act(() => {
+        timelines()[0].vars.onComplete?.();
+      });
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    } finally {
+      if (desc) {
+        Object.defineProperty(window.history, "scrollRestoration", desc);
+      } else {
+        delete (window.history as { scrollRestoration?: ScrollRestoration }).scrollRestoration;
+      }
+    }
   });
 });
 

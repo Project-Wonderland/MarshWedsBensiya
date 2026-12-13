@@ -1,30 +1,53 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import Countdown, { CountdownRenderProps } from "react-countdown";
 import { motion } from "framer-motion";
-import { Clock, CalendarPlus, Sparkles } from "lucide-react";
+import { CalendarPlus, Sparkles } from "lucide-react";
 import { triggerConfetti, triggerGoldenShower } from "@/lib/confetti";
 import { generateGoogleCalendarUrl } from "@/lib/calendar";
-import { FloralDivider } from "./Ornaments";
+import { FloralDivider, SectionEyebrow } from "./Ornaments";
+
+const emptySubscribe = () => () => {};
 
 function CountdownUnit({ value, label }: { value: number; label: string }) {
   const formattedValue = String(value).padStart(2, "0");
 
   return (
     <div className="flex flex-col items-center">
-      <div className="relative w-16 sm:w-24 md:w-28 h-20 sm:h-28 md:h-32 rounded-xl sm:rounded-2xl glass-card border border-[#C5A059]/40 flex items-center justify-center shadow-lg shadow-[#132E22]/10 overflow-hidden group">
-        {/* Subtle Inner Highlight */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/60 to-transparent pointer-events-none" />
-        <div className="absolute top-0 inset-x-0 h-[1px] bg-[#E5CD8B]" />
+      <div className="relative w-full max-w-[5.25rem] sm:max-w-[7rem] md:max-w-[7.75rem] aspect-[5/6] rounded-xl glass-card-dark flex items-center justify-center overflow-hidden group">
+        {/* Fine top champagne-gold sheen */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 inset-x-4 h-[1px] bg-gradient-to-r from-transparent via-[#F4E2B0]/85 to-transparent"
+        />
+        {/* Subtle inset gilded hairline */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-[6px] rounded-[8px] border border-[#E5CD8B]/24 pointer-events-none"
+        />
+        {/* Delicate horizontal flip-card crease */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-3 top-1/2 h-[1px] bg-[#E5CD8B]/14 pointer-events-none"
+        />
+        {/* Tiny gilded corner ticks */}
+        <span
+          aria-hidden="true"
+          className="absolute top-2.5 left-2.5 w-2 h-2 border-t border-l border-[#E5CD8B]/60"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute bottom-2.5 right-2.5 w-2 h-2 border-b border-r border-[#E5CD8B]/60"
+        />
 
-        {/* Value */}
-        <span className="font-serif text-2xl sm:text-4xl md:text-5xl font-semibold text-[#132E22] tracking-tight group-hover:scale-105 transition-transform duration-300">
+        {/* Tabular Champagne-Gold Numeral Value */}
+        <span className="font-serif tabular-nums text-3xl sm:text-5xl md:text-[3.65rem] font-normal text-[#F4E2B0] tracking-tight leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]">
           {formattedValue}
         </span>
       </div>
 
-      <span className="mt-2 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#7A571E] font-medium font-sans">
+      <span className="mt-3.5 text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#856224] font-semibold font-sans">
         {label}
       </span>
     </div>
@@ -32,11 +55,11 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 }
 
 export default function CountdownSection() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   // Target: Midnight January 16, 2027
   const weddingDate = new Date("2027-01-16T00:00:00");
@@ -50,11 +73,11 @@ export default function CountdownSection() {
   }: CountdownRenderProps) => {
     if (completed) {
       return (
-        <div className="py-8 text-center">
-          <p className="font-serif text-3xl text-[#132E22] mb-2">
-            ✨ Today is the Joyous Day! ✨
+        <div className="py-10 px-6 glass-card stationery-inset rounded-xl max-w-xl mx-auto text-center">
+          <p className="font-serif text-3xl sm:text-4xl text-[#132E22] mb-2">
+            Today is the Joyous Day!
           </p>
-          <p className="text-sm text-[#524B42] font-sans">
+          <p className="text-sm sm:text-base text-[#4A4137] font-serif italic">
             Celebrating the sacred marriage of Gnana Bensiya &amp; Arun Marshlin
           </p>
         </div>
@@ -62,7 +85,7 @@ export default function CountdownSection() {
     }
 
     return (
-      <div className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 justify-center max-w-xl mx-auto">
+      <div className="grid grid-cols-4 gap-3 sm:gap-5 md:gap-7 justify-center max-w-2xl mx-auto">
         <CountdownUnit value={days} label="Days" />
         <CountdownUnit value={hours} label="Hours" />
         <CountdownUnit value={minutes} label="Minutes" />
@@ -77,27 +100,27 @@ export default function CountdownSection() {
   };
 
   return (
-    <section className="relative py-20 px-4 max-w-4xl mx-auto text-center">
+    <section className="relative w-full py-22 md:py-28 px-4 sm:px-6 text-center bg-gradient-to-b from-[#F4EDE0]/60 via-[#EFE6D5]/78 to-[#F4EDE0]/60 border-y border-[#C5A059]/28">
       <motion.div
-        initial={{ opacity: 0, y: 35 }}
+        initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, margin: "-70px" }}
-        transition={{ duration: 0.9 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-4xl mx-auto"
       >
-        <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-[#132E22]/5 text-[#132E22] text-xs uppercase tracking-[0.2em] font-medium font-sans mb-3 border border-[#C5A059]/30">
-          <Clock className="w-3.5 h-3.5 text-[#AA8440]" />
-          <span>Counting Down The Moments</span>
-        </div>
+        <SectionEyebrow label="Counting Down The Moments" />
 
-        <h2 className="text-3xl md:text-5xl font-serif text-[#132E22] tracking-tight">
-          Until We Say &ldquo;I Do&rdquo;
+        <h2 className="text-3xl sm:text-4xl md:text-[3.15rem] font-serif font-normal text-[#132E22] tracking-[0.015em] leading-[1.15] text-balance">
+          Until We Say{" "}
+          <span className="italic gold-gradient-text pr-1">&ldquo;I Do&rdquo;</span>
         </h2>
 
-        <FloralDivider className="my-3" />
+        <FloralDivider className="my-4.5" />
 
-        <p className="text-sm md:text-base text-[#524B42] max-w-md mx-auto font-sans mb-10 leading-relaxed">
-          Every second brings us closer to the most cherished day of our lives.
-          We cannot wait to celebrate with you.
+        <p className="text-[15px] sm:text-base md:text-[1.12rem] text-[#453D34] max-w-xl mx-auto font-serif italic mb-11 md:mb-13 leading-[1.68] text-balance">
+          Each passing moment draws us nearer to the day our two lives become
+          one. Your presence and blessings will make this celebration truly
+          unforgettable.
         </p>
 
         {/* Live Countdown Grid */}
@@ -105,7 +128,7 @@ export default function CountdownSection() {
           {mounted ? (
             <Countdown date={weddingDate} renderer={renderer} />
           ) : (
-            <div className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 justify-center max-w-xl mx-auto">
+            <div className="grid grid-cols-4 gap-3 sm:gap-5 md:gap-7 justify-center max-w-2xl mx-auto">
               <CountdownUnit value={0} label="Days" />
               <CountdownUnit value={0} label="Hours" />
               <CountdownUnit value={0} label="Minutes" />
@@ -115,13 +138,17 @@ export default function CountdownSection() {
         </div>
 
         {/* Interactive Action Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-10">
+        <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mt-12">
           <button
             onClick={handleCelebrate}
             type="button"
-            className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#1B3D2F] to-[#132E22] text-[#FAF7F2] font-medium text-xs sm:text-sm tracking-wide shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 active:scale-95 border border-[#E5CD8B]/30"
+            className="btn-emerald-luxury group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-sans font-semibold text-xs sm:text-[13px] uppercase tracking-[0.18em] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A059]"
           >
-            <Sparkles className="w-4 h-4 text-[#E5CD8B] group-hover:rotate-45 transition-transform duration-300" />
+            <Sparkles
+              className="w-4 h-4 text-[#EFE0AE] group-hover:rotate-12 transition-transform duration-300"
+              strokeWidth={1.7}
+              aria-hidden="true"
+            />
             <span>Send Confetti Shower</span>
           </button>
 
@@ -129,9 +156,13 @@ export default function CountdownSection() {
             href={generateGoogleCalendarUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-card hover:bg-[#F3ECE2] text-[#132E22] font-medium text-xs sm:text-sm tracking-wide border border-[#C5A059]/40 shadow-sm transition-all duration-300 active:scale-95"
+            className="btn-ivory-luxury inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-sans font-semibold text-xs sm:text-[13px] uppercase tracking-[0.18em] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A059]"
           >
-            <CalendarPlus className="w-4 h-4 text-[#AA8440]" />
+            <CalendarPlus
+              className="w-4 h-4 text-[#9E7831]"
+              strokeWidth={1.7}
+              aria-hidden="true"
+            />
             <span>Google Calendar</span>
           </a>
         </div>

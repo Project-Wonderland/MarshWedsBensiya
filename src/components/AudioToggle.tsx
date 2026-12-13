@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Volume2, VolumeX, Sparkles } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import { INVITATION_OPEN_EVENT } from "@/lib/envelope";
 
 export default function AudioToggle() {
@@ -67,40 +67,39 @@ export default function AudioToggle() {
   };
 
   return (
-    <div className="fixed top-5 right-5 z-50">
+    <div className="fixed top-4 right-4 sm:top-6 sm:right-6 z-50">
       <button
         onClick={toggleAudio}
         type="button"
         aria-label={isPlaying ? "Mute Background Music" : "Play Wedding Chimes"}
-        className="group relative flex items-center gap-2.5 px-3.5 py-2 rounded-full glass-card hover:bg-[#FAF7F2] text-[#132E22] shadow-lg shadow-[#132E22]/5 transition-all duration-300 hover:scale-105 active:scale-95 border border-[#C5A059]/40"
+        className="btn-ivory-luxury group relative flex items-center gap-2.5 min-h-10 px-4 py-2 rounded-full text-[#132E22] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A059]"
       >
-        <span className="relative flex h-5 w-5 items-center justify-center">
+        <span className="flex h-4 w-4 items-center justify-center" aria-hidden="true">
           {isPlaying ? (
-            <>
-              <Volume2 className="w-4 h-4 text-[#C5A059] animate-pulse" />
-              <span className="absolute -top-1 -right-1 flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C5A059] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#AA8440]"></span>
-              </span>
-            </>
+            <Volume2 className="w-4 h-4 text-[#9E7831]" strokeWidth={1.75} />
           ) : (
-            <VolumeX className="w-4 h-4 text-[#85642B]/70 group-hover:text-[#AA8440]" />
+            <VolumeX
+              className="w-4 h-4 text-[#856224] group-hover:text-[#132E22] transition-colors"
+              strokeWidth={1.75}
+            />
           )}
         </span>
 
-        <span className="text-xs font-medium tracking-wider uppercase text-[#132E22]/90 flex items-center gap-1 font-sans">
+        <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#132E22] flex items-center gap-2 font-sans whitespace-nowrap">
           {isPlaying ? (
-            <span className="flex items-center gap-1">
-              Melody
-              <span className="inline-flex items-end gap-0.5 h-3">
-                <span className="w-0.5 h-2 bg-[#C5A059] animate-bounce [animation-delay:-0.3s]"></span>
-                <span className="w-0.5 h-3 bg-[#AA8440] animate-bounce [animation-delay:-0.15s]"></span>
-                <span className="w-0.5 h-1.5 bg-[#C5A059] animate-bounce"></span>
+            <>
+              <span>Melody</span>
+              <span
+                aria-hidden="true"
+                className="inline-flex items-end gap-[2px] h-3"
+              >
+                <span className="w-[1.5px] h-2 bg-[#C5A059] audio-bar [animation-delay:-0.4s]" />
+                <span className="w-[1.5px] h-3 bg-[#9E7831] audio-bar [animation-delay:-0.2s]" />
+                <span className="w-[1.5px] h-2 bg-[#C5A059] audio-bar" />
               </span>
-            </span>
+            </>
           ) : (
-            <span className="flex items-center gap-1 text-[#85642B]">
-              <Sparkles className="w-3 h-3 text-[#C5A059]" />
+            <span className="text-[#856224] group-hover:text-[#132E22] transition-colors">
               Music
             </span>
           )}

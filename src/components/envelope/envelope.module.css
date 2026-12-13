@@ -1,5 +1,5 @@
-/* Envelope intro. Geometry only: every colour comes from the site palette
-   (cream #FAF7F2 / #F3ECE2 / #EDE3D4, emerald #0D261A / #132E22, gold #C5A059 / #E5CD8B). */
+/* Luxury smooth velvety emerald wedding envelope with Cream & Gold magnolia florals,
+   fine cream-and-gold foil borders, and a realistic hand-poured gold wax seal. */
 
 .overlay {
   position: fixed;
@@ -8,21 +8,29 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  /* Same warm cream gradient as the hero, so the hand-off to the site is seamless */
-  background: radial-gradient(ellipse at 50% 42%, #fcfaf7 0%, #faf7f2 38%, #f3ece2 78%, #ede3d4 100%);
+  /* Warm ivory-champagne satin backdrop revealed as the envelope pulls back */
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #fffdf9 0%,
+    #faf6ef 38%,
+    #f0e7d8 76%,
+    #e2d4be 100%
+  );
   overscroll-behavior: none;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Full-bleed edge-to-edge couture envelope & wax seal */
 .scene {
-  /* The envelope fills the whole screen; the artwork stretches to any aspect ratio. */
-  --seal: clamp(84px, min(26vw, 28svh), 200px);
+  --seal: clamp(120px, min(29vw, 27svh), 210px);
+  --floral-comp-y: 1;
   position: relative;
-  width: 100%;
-  height: 100%;
-  perspective: 1400px;
-  perspective-origin: 50% 25%;
+  z-index: 4;
+  width: 100vw;
+  height: 100svh;
+  perspective: 1600px;
+  perspective-origin: 50% 28%;
   will-change: transform;
 }
 
@@ -30,7 +38,18 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  filter: drop-shadow(0 26px 30px rgba(13, 38, 26, 0.28)) drop-shadow(0 5px 8px rgba(13, 38, 26, 0.3));
+  border-radius: 0;
+  box-shadow:
+    0 28px 46px -10px rgba(9, 26, 15, 0.42),
+    0 10px 18px -6px rgba(9, 26, 15, 0.28);
+  pointer-events: none;
+}
+
+/* Smooth shadowed deep emerald interior cavity */
+.backPaper {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #10210e 0%, #172e15 55%, #122610 100%);
 }
 
 .card {
@@ -40,25 +59,41 @@
   width: 90%;
   height: 86%;
   z-index: 2;
-  background: linear-gradient(180deg, #fdfbf8 0%, #f8f3eb 100%);
+  background-color: #fbf7ee;
   border-radius: 2px;
-  box-shadow: 0 1px 1px rgba(13, 38, 26, 0.18), 0 6px 14px -6px rgba(13, 38, 26, 0.3);
+  box-shadow:
+    0 1px 2px rgba(10, 26, 12, 0.22),
+    0 14px 28px -8px rgba(10, 26, 12, 0.34);
   transform-origin: 50% 50%;
   will-change: transform;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 .cardGrain {
   position: absolute;
   inset: 0;
-  opacity: 0.12;
-  mix-blend-mode: multiply;
+  opacity: 1;
   pointer-events: none;
+}
+
+/* Smooth fine satin warm cream-ivory luxury cardstock (no crumpled paper texture) */
+.ivoryPaper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 38% 22%, #fffdf8 0%, #faf5ea 58%, #f1e7d4 100%);
 }
 
 .cardHair {
   position: absolute;
-  inset: 4%;
-  border: 1px solid rgba(197, 160, 89, 0.5);
+  inset: 4.5%;
+  border: 1.2px solid rgba(203, 166, 94, 0.65);
+  outline: 1px solid rgba(240, 223, 182, 0.72);
+  outline-offset: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
 
@@ -69,12 +104,116 @@
   pointer-events: none;
 }
 
+.pocketStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Shared folded smooth luxury cardstock wings */
+.wingLeft,
+.wingRight,
+.wingBottom,
+.bottomFoldShadow,
+.creaseLines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Left folded wing: smooth velvety emerald matched seamlessly to the HD floral artwork */
+.wingLeft {
+  clip-path: polygon(0% 0%, 50.3% 50%, 0% 100%);
+  background:
+    linear-gradient(122deg, #254121 0%, #1d361a 48%, #162b14 100%);
+  overflow: hidden;
+}
+
+/* Right folded wing: smooth velvety emerald with gentle depth shadow */
+.wingRight {
+  clip-path: polygon(100% 0%, 49.7% 50%, 100% 100%);
+  background:
+    linear-gradient(238deg, #213c1e 0%, #1b3319 52%, #142712 100%);
+  overflow: hidden;
+}
+
+/* Soft realistic cast shadow directly beneath the overlapping bottom fold */
+.bottomFoldShadow {
+  clip-path: polygon(0% 100%, 50% 46%, 100% 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(6, 15, 5, 0.56) 0%,
+    rgba(8, 19, 7, 0.28) 22%,
+    rgba(8, 19, 7, 0) 50%
+  );
+  filter: blur(8px);
+}
+
+/* Bottom overlapping smooth velvet pocket flap */
+.wingBottom {
+  clip-path: polygon(0% 100%, 50% 48%, 100% 100%);
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 42%, #244021 0%, #1d361a 56%, #162c14 100%);
+  overflow: hidden;
+}
+
+/* Ultra-crisp zoomed-out HD Cream & Gold Magnolia floral layers on the smooth velvet emerald wings */
+.floralLeft {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 50%;
+  height: clamp(270px, min(60svh, 78vw), 560px);
+  transform-origin: 50% 50%;
+  transform: translateY(-50%) scaleY(var(--floral-comp-y, 1));
+  will-change: transform;
+  background-image: url("/images/envelope-floral-hd.jpg");
+  background-repeat: no-repeat;
+  background-position: 0% 50%;
+  background-size: auto 100%;
+  opacity: 0.98;
+  -webkit-mask-image:
+    linear-gradient(to right, #000 0%, #000 56%, transparent 94%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, #000 0%, #000 56%, transparent 94%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.floralRight {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 50%;
+  height: clamp(270px, min(60svh, 78vw), 560px);
+  transform-origin: 50% 50%;
+  transform: translateY(-50%) scaleX(-1) scaleY(var(--floral-comp-y, 1));
+  will-change: transform;
+  background-image: url("/images/envelope-floral-hd.jpg");
+  background-repeat: no-repeat;
+  background-position: 0% 50%;
+  background-size: auto 100%;
+  opacity: 0.96;
+  -webkit-mask-image:
+    linear-gradient(to right, #000 0%, #000 56%, transparent 94%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, #000 0%, #000 56%, transparent 94%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
 .flap {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 61%;
+  height: 50%;
   z-index: 5;
   transform-origin: 50% 0%;
   transform-style: preserve-3d;
@@ -93,98 +232,174 @@
   transform: rotateX(180deg);
 }
 
-/* Wax seal sits on the flap tip (flap apex is at 61% of the envelope height). */
+/* Soft physical cast shadow of the closed smooth triangular flap onto the pocket beneath */
+.flapOuterWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter:
+    drop-shadow(0 14px 22px rgba(5, 14, 5, 0.56))
+    drop-shadow(0 3px 6px rgba(5, 14, 5, 0.4));
+}
+
+/* Smooth velvety emerald top flap with gentle sunlit satin sheen */
+.flapOuterPaper {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 0%, 100% 0%, 50% 99.4%);
+  background:
+    radial-gradient(ellipse 82% 72% at 46% 12%, rgba(252, 245, 224, 0.08) 0%, rgba(29, 54, 26, 0) 54%),
+    linear-gradient(180deg, #264322 0%, #1e381b 54%, #182f15 100%);
+  overflow: hidden;
+}
+
+.flapInnerWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* High-definition zoomed-out Cream & Gold Magnolia floral envelope liner inside the top flap */
+.flapInnerPaper {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 100%, 100% 100%, 50% 0.6%);
+  background-color: #1d361a;
+  overflow: hidden;
+}
+
+.flapInnerFloral {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  transform: scaleY(var(--floral-comp-y, 1));
+  will-change: transform;
+  background-image:
+    linear-gradient(0deg, rgba(16, 32, 14, 0.3) 0%, rgba(16, 32, 14, 0.06) 55%, rgba(16, 32, 14, 0.16) 100%),
+    url("/images/envelope-floral-hd.jpg");
+  background-size: 88% auto;
+  background-repeat: no-repeat;
+  background-position: 12% 52%;
+}
+
+/* Real molten gold wax seal dead-centered vertically and horizontally at (50%, 50%) */
 .seal {
   position: absolute;
   left: 50%;
-  top: 61%;
+  top: 50%;
   width: var(--seal);
   height: var(--seal);
   margin-left: calc(var(--seal) / -2);
-  margin-top: calc(var(--seal) / -2 + var(--seal) * 0.04);
+  margin-top: calc(var(--seal) / -2);
   z-index: 6;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: none;
   cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), filter 0.24s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.seal:focus-visible {
-  outline: 2px solid #e5cd8b;
-  outline-offset: 4px;
+.seal:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 18px rgba(224, 194, 126, 0.34));
 }
 
+.seal:focus-visible {
+  outline: 2px solid #f4e2b2;
+  outline-offset: 6px;
+}
+
+/* Soft grounded wax contact shadow resting directly on the flap crease */
 .sealShadow {
   position: absolute;
-  z-index: -1; /* behind the wax: it is only the soft contact shadow on the paper */
-  inset: 6%;
+  z-index: -1;
+  inset: 7%;
   border-radius: 50%;
-  background: rgba(4, 16, 10, 0.6);
-  filter: blur(calc(var(--seal) * 0.06));
-  transform: translateY(7%);
+  background: radial-gradient(
+    circle at 48% 48%,
+    rgba(4, 12, 4, 0.78) 0%,
+    rgba(6, 15, 5, 0.56) 66%,
+    rgba(6, 15, 5, 0) 100%
+  );
+  filter: blur(calc(var(--seal) * 0.055));
+  transform: translate(2%, 6.5%);
+  pointer-events: none;
+}
+
+.sealImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter:
+    drop-shadow(0 2px 3px rgba(5, 14, 5, 0.52))
+    drop-shadow(0 8px 14px rgba(5, 14, 5, 0.36))
+    contrast(1.03)
+    saturate(0.96);
+}
+
+.sealMonogram {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
 .indicator {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(61% + var(--seal) * 0.5 + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(50% + var(--seal) * 0.5 + 14px);
   z-index: 6;
   display: flex;
   justify-content: center;
-  pointer-events: none;
+  padding: 4px 14px;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: manipulation;
 }
 
 .indicatorBob {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  color: #e5cd8b;
+  gap: 5px;
+  color: rgba(246, 234, 204, 0.92);
   font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
-  text-indent: 0.32em;
-  text-shadow: 0 1px 2px rgba(4, 16, 10, 0.6);
+  text-indent: 0.34em;
+  text-shadow: 0 1px 4px rgba(5, 14, 5, 0.78);
 }
 
 @media (min-width: 768px) {
   .indicatorBob {
     font-size: 11px;
-    gap: 8px;
+    gap: 7px;
   }
 }
 
-/* Paper grain and long fibres: tiled CSS overlays, independent of the artwork's stretching. */
+/* Soft studio satin vignette across the smooth velvet envelope */
 .paper {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  mix-blend-mode: soft-light;
-}
-
-.paper::before,
-.paper::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.paper::before {
-  opacity: 0.5;
-  background-size: 220px 220px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.paper::after {
-  opacity: 0.4;
-  background-size: 520px 160px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='160'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='2' seed='19'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background: radial-gradient(
+    ellipse 86% 86% at 50% 38%,
+    rgba(255, 250, 236, 0.04) 0%,
+    rgba(0, 0, 0, 0) 60%,
+    rgba(4, 12, 4, 0.22) 100%
+  );
 }
 
 .flapPaper {

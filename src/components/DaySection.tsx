@@ -7,82 +7,60 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { Heart } from "lucide-react";
-import { FloralDivider } from "./Ornaments";
+import { CornerFlourish, FloralDivider, SectionEyebrow } from "./Ornaments";
 
-// TODO: confirm these times and details with the couple before sharing the invite.
 const EVENTS = [
   {
     time: "11:30 AM",
     title: "Wedding & Ring Exchange",
-    note: "Please be seated by 11:15 AM",
+    note: "We kindly invite you to be seated by 11:15 AM as our ceremony begins.",
     place: "Illikkal Convention Center",
     extra: "Dress code · Elegant and Modest",
   },
   {
     time: "12:30 PM",
     title: "Photographs & Fellowship",
-    note: "Meet the couple and both families",
+    note: "Warm greetings, cherished portraits, and joyful moments with both families.",
     place: "Illikkal Convention Center",
   },
   {
     time: "1:00 PM",
     title: "Wedding Feast",
-    note: "Lunch with our loved ones",
+    note: "A celebratory luncheon shared in love and gratitude with our dear guests.",
     place: "Illikkal Convention Center",
   },
 ];
 
-function Daisy({ className = "" }: { className?: string }) {
+function IvoryBlossom({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
+    <svg viewBox="0 0 44 44" className={className} aria-hidden="true">
+      <defs>
+        <radialGradient id="blossomPetal" cx="50%" cy="35%" r="65%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="72%" stopColor="#FAF4E8" />
+          <stop offset="100%" stopColor="#E4D3B3" />
+        </radialGradient>
+        <radialGradient id="blossomCore" cx="42%" cy="40%" r="60%">
+          <stop offset="0%" stopColor="#F5E1A4" />
+          <stop offset="65%" stopColor="#C8A252" />
+          <stop offset="100%" stopColor="#94702C" />
+        </radialGradient>
+      </defs>
       {Array.from({ length: 10 }).map((_, i) => (
         <ellipse
           key={i}
-          cx="20"
-          cy="9"
-          rx="3.2"
-          ry="8"
-          fill="#FFFFFF"
-          stroke="#E7DFD0"
+          cx="22"
+          cy="10"
+          rx="3.4"
+          ry="8.5"
+          fill="url(#blossomPetal)"
+          stroke="#DCC9A8"
           strokeWidth="0.6"
-          transform={`rotate(${i * 36} 20 20)`}
+          transform={`rotate(${i * 36} 22 22)`}
         />
       ))}
-      <circle cx="20" cy="20" r="5" fill="#F2B705" />
-      <circle cx="20" cy="20" r="2" fill="#D98E04" />
-    </svg>
-  );
-}
-
-function BudSprig({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 90 100" className={className} aria-hidden="true">
-      {/* Eucalyptus leaf */}
-      <ellipse
-        cx="30"
-        cy="62"
-        rx="24"
-        ry="29"
-        fill="#8FB1A0"
-        stroke="#6E927F"
-        strokeWidth="1"
-        transform="rotate(-18 30 62)"
-      />
-      <path
-        d="M36 90 C42 70 46 52 50 30"
-        stroke="#7DA08D"
-        strokeWidth="1.4"
-        fill="none"
-      />
-      {/* Bud */}
-      <path
-        d="M52 6 C62 8 66 20 58 32 C50 34 44 24 46 14 C47 9 49 7 52 6Z"
-        fill="#FBF7EF"
-        stroke="#E7DFD0"
-        strokeWidth="1"
-      />
-      <path d="M50 30 C52 36 52 42 50 48" stroke="#7DA08D" strokeWidth="2" fill="none" />
+      <circle cx="22" cy="22" r="5.4" fill="url(#blossomCore)" />
+      <circle cx="22" cy="22" r="2.2" fill="#FFF7DF" fillOpacity="0.6" />
     </svg>
   );
 }
@@ -90,7 +68,7 @@ function BudSprig({ className = "" }: { className?: string }) {
 export default function DaySection() {
   const trackRef = useRef<HTMLDivElement>(null);
 
-  // Line fills (and the daisy travels) as the guest scrolls — both directions.
+  // Line fills and blossom travels smoothly in both scroll directions.
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ["start 65%", "end 60%"],
@@ -100,93 +78,108 @@ export default function DaySection() {
     damping: 28,
     mass: 0.4,
   });
-  const daisyTop = useTransform(progress, (v) => `${v * 100}%`);
+  const blossomTop = useTransform(progress, (v) => `${v * 100}%`);
 
   return (
-    <section id="day-section" className="relative py-20 px-4 max-w-2xl mx-auto">
+    <section
+      id="day-section"
+      className="relative py-22 md:py-28 px-4 sm:px-6 max-w-4xl mx-auto"
+    >
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: 35 }}
+        initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, margin: "-70px" }}
-        transition={{ duration: 0.9 }}
-        className="text-center mb-14"
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        className="text-center mb-13 md:mb-15"
       >
-        <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-[#132E22]/5 text-[#132E22] text-xs uppercase tracking-[0.2em] font-medium font-sans mb-3 border border-[#C5A059]/30">
-          <Heart className="w-3.5 h-3.5 text-[#AA8440]" />
-          <span>The Day</span>
-        </div>
+        <SectionEyebrow label="The Day" />
 
-        <h2 className="text-3xl md:text-5xl font-serif text-[#132E22] tracking-tight">
+        <h2 className="text-3xl sm:text-4xl md:text-[3.15rem] font-serif font-normal text-[#132E22] tracking-[0.015em] leading-[1.15]">
           Our Day
         </h2>
 
-        <FloralDivider className="my-3" />
+        <FloralDivider className="my-4.5" />
 
-        <p className="text-sm md:text-base text-[#524B42] max-w-md mx-auto font-sans leading-relaxed">
-          Saturday, January 16, 2027 &mdash; here is how we will spend it
-          together.
+        <p className="text-[15px] sm:text-base md:text-[1.12rem] text-[#453D34] max-w-lg mx-auto font-serif italic leading-[1.68] text-balance">
+          Saturday, January 16, 2027 &mdash; an intimate glimpse into the
+          moments we will cherish together.
         </p>
       </motion.div>
 
-      {/* Timeline */}
-      <div ref={trackRef} className="relative pt-24 pb-16">
-        {/* Faint full-height rail */}
-        <div className="absolute top-0 bottom-0 left-[6.25rem] sm:left-[9rem] w-px bg-[#C5A059]/25" />
+      {/* Archival Stationery Framed Schedule */}
+      <div className="relative max-w-3xl mx-auto glass-card stationery-inset rounded-xl px-5 py-10 sm:px-10 sm:py-12 md:px-14 md:py-14">
+        <CornerFlourish position="top-left" />
+        <CornerFlourish position="bottom-right" />
 
-        {/* Gold progress line */}
-        <motion.div
-          style={{ scaleY: progress }}
-          className="absolute top-0 bottom-0 left-[6.25rem] sm:left-[9rem] w-px origin-top bg-gradient-to-b from-[#AA8440] to-[#C5A059]"
-        />
+        {/* Scroll-Driven Timeline */}
+        <div ref={trackRef} className="relative py-4">
+          {/* Subtle full-height gold rail */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 bottom-0 left-[5.75rem] sm:left-[9rem] w-px bg-[#C5A059]/32"
+          />
 
-        {/* Floral accent at the top of the line */}
-        <BudSprig className="absolute -top-3 left-[6.25rem] sm:left-[9rem] -translate-x-[62%] w-16 sm:w-20 h-auto pointer-events-none" />
+          {/* Scroll-progress gilded line */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: progress }}
+            className="absolute top-0 bottom-0 left-[5.75rem] sm:left-[9rem] w-[1.5px] origin-top bg-gradient-to-b from-[#9E7831] via-[#C5A059] to-[#E5CD8B]"
+          />
 
-        {/* Travelling daisy */}
-        <motion.div
-          style={{ top: daisyTop }}
-          className="absolute left-[6.25rem] sm:left-[9rem] -translate-x-1/2 -translate-y-1/2 z-10"
-        >
-          <Daisy className="w-7 h-7 drop-shadow-md" />
-        </motion.div>
+          {/* Travelling ivory blossom */}
+          <motion.div
+            aria-hidden="true"
+            style={{ top: blossomTop }}
+            className="absolute left-[5.75rem] sm:left-[9rem] -translate-x-1/2 -translate-y-1/2 z-10"
+          >
+            <IvoryBlossom className="w-8 h-8 drop-shadow-sm" />
+          </motion.div>
 
-        <ol className="space-y-12">
-          {EVENTS.map((event, index) => (
-            <motion.li
-              key={event.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-60px" }}
-              transition={{ duration: 0.8, delay: index * 0.08 }}
-              className="relative grid grid-cols-[6.25rem_1fr] sm:grid-cols-[9rem_1fr]"
-            >
-              <p className="pr-5 pt-1 text-right text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#AA8440] font-sans">
-                {event.time}
-              </p>
-
-              {/* Diamond marker on the line */}
-              <span className="absolute left-[6.25rem] sm:left-[9rem] top-2 -translate-x-1/2 h-2 w-2 rotate-45 bg-[#AA8440]" />
-
-              <div className="pl-6">
-                <h3 className="font-serif text-xl sm:text-2xl uppercase tracking-wide text-[#132E22] leading-tight">
-                  {event.title}
-                </h3>
-                <p className="mt-1.5 font-serif italic text-sm sm:text-base text-[#524B42]">
-                  {event.note}
+          <ol className="space-y-12 sm:space-y-14">
+            {EVENTS.map((event, index) => (
+              <motion.li
+                key={event.title}
+                initial={{ opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, margin: "-60px" }}
+                transition={{
+                  duration: 0.85,
+                  delay: index * 0.08,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="relative grid grid-cols-[5.75rem_1fr] sm:grid-cols-[9rem_1fr]"
+              >
+                <p className="pr-4 sm:pr-7 pt-1.5 text-right text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#856224] font-semibold font-sans tabular-nums">
+                  {event.time}
                 </p>
-                <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#7A571E] font-sans">
-                  {event.place}
-                </p>
-                {event.extra && (
-                  <p className="mt-1 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#7A571E]/80 font-sans">
-                    {event.extra}
+
+                {/* Engraved diamond node on the gold line */}
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[5.75rem] sm:left-[9rem] top-2.5 -translate-x-1/2 h-2.5 w-2.5 rotate-45 border border-[#9E7831] bg-[#FFFDF9]"
+                />
+
+                <div className="pl-5 sm:pl-9">
+                  <h3 className="font-serif text-[1.3rem] sm:text-[1.72rem] font-medium tracking-[0.015em] text-[#132E22] leading-snug">
+                    {event.title}
+                  </h3>
+                  <p className="mt-1.5 font-serif italic text-[15px] sm:text-[1.06rem] text-[#453D34] leading-[1.65]">
+                    {event.note}
                   </p>
-                )}
-              </div>
-            </motion.li>
-          ))}
-        </ol>
+                  <p className="mt-2.5 text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#856224] font-semibold font-sans">
+                    {event.place}
+                  </p>
+                  {event.extra && (
+                    <p className="mt-1 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#5C4E3C] font-medium font-sans">
+                      {event.extra}
+                    </p>
+                  )}
+                </div>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

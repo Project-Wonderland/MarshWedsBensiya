@@ -1,42 +1,54 @@
 import AudioToggle from "@/components/AudioToggle";
+import BotanicalCanvas from "@/components/BotanicalCanvas";
+import CursorSparkleCanvas from "@/components/CursorSparkleCanvas";
 import EnvelopeIntro from "@/components/envelope/EnvelopeIntro";
 import HeroSection from "@/components/HeroSection";
 import HostsSection from "@/components/HostsSection";
 import CountdownSection from "@/components/CountdownSection";
 import DaySection from "@/components/DaySection";
 import VenueSection from "@/components/VenueSection";
-import RsvpSection from "@/components/RsvpSection";
 import FooterSection from "@/components/FooterSection";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#FAF7F2] text-[#222222] overflow-x-hidden selection:bg-[#C5A059]/20 selection:text-[#132E22]">
-      {/* Envelope opening screen: shown once per session, then hands over to the invitation below */}
+    <main className="relative min-h-screen paper-canvas text-[#26221D] overflow-x-hidden selection:bg-[#C5A059]/20 selection:text-[#132E22]">
+      {/* Envelope opening screen: must remain the first child of <main>, handing over seamlessly */}
       <EnvelopeIntro />
+
+      {/* Ambient floating floral petals that activate once the invitation opens */}
+      <BotanicalCanvas
+        density="ambient"
+        seed={20270116}
+        waitForOpen
+        className="fixed inset-0 w-full h-full z-0 opacity-80"
+      />
+
+      {/* Interactive shooting-star cursor tail & 360° click glitter blasts */}
+      <CursorSparkleCanvas />
 
       {/* Floating Audio Ambient Player */}
       <AudioToggle />
 
-      {/* Hero Section (Grand entrance, full-screen, envelope reveal) */}
-      <HeroSection />
+      {/* Main Invitation Sections */}
+      <div className="relative z-20">
+        {/* Hero Section (Grand entrance, opening verse, couple names, date & venue) */}
+        <HeroSection />
 
-      {/* Parents & Hosts Section */}
-      <HostsSection />
+        {/* Parents & Hosts Section */}
+        <HostsSection />
 
-      {/* Countdown Section (react-countdown to Midnight Jan 16, 2027) */}
-      <CountdownSection />
+        {/* Countdown Section (live ticking countdown to Midnight Jan 16, 2027) */}
+        <CountdownSection />
 
-      {/* Our Day Section (scroll-driven timeline of the schedule) */}
-      <DaySection />
+        {/* Our Day Section (scroll-driven botanical timeline of the schedule) */}
+        <DaySection />
 
-      {/* Venue Section (Google Maps linking, address copy, schedule) */}
-      <VenueSection />
+        {/* Venue Section (Google Maps linking, address copy) */}
+        <VenueSection />
 
-      {/* RSVP, Well-Wishes Wall & Celebration Hub */}
-      {/* <RsvpSection /> */}
-
-      {/* Footer Section */}
-      <FooterSection />
+        {/* Footer Section */}
+        <FooterSection />
+      </div>
     </main>
   );
 }

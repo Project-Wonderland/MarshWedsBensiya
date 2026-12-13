@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Gnana Bensiya & Arun Marshlin | Wedding Celebration",
   description:
-    "Together with Our families, Gnana Bensiya & Arun Marshlin joyfully invite you to celebrate their wedding on January 16, 2027 at Illikkal Convention Center, Chudalappara, Kerala.",
+    "With immense joy and the blessings of our families, Gnana Bensiya & Arun Marshlin cordially invite you to celebrate their wedding on January 16, 2027 at Illikkal Convention Center, Chudalappara, Kerala.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -65,7 +65,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${alexBrush.variable} ${montserrat.variable} scroll-smooth`}
     >
-      <body className="min-h-screen bg-[#FAF7F2] text-[#242424] font-sans antialiased selection:bg-[#C5A059]/20 selection:text-[#132E22]">
+      <body className="min-h-screen bg-[#FAF7F0] text-[#26221D] font-sans antialiased selection:bg-[#C5A059]/20 selection:text-[#132E22]">
         {children}
       </body>
     </html>

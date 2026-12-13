@@ -34,10 +34,11 @@ vi.mock("framer-motion", () => {
 
 import HeroSection from "./HeroSection";
 
-describe("Hero 'Scroll Down' cue", () => {
-  it("is visible text with an arrow, so visitors know to scroll", () => {
+describe("Hero scroll arrow cue", () => {
+  it("renders the scroll button arrow without the 'Scroll Down' text label", () => {
     render(<HeroSection />);
-    expect(screen.getByText("Scroll Down")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Scroll down to the invitation" })).toBeInTheDocument();
+    expect(screen.queryByText("Scroll Down")).not.toBeInTheDocument();
     expect(screen.queryByText("Scroll to Explore")).not.toBeInTheDocument();
   });
 

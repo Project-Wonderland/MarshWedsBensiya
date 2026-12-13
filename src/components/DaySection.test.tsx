@@ -64,9 +64,9 @@ describe("DaySection ('Our Day' timeline)", () => {
     expect(screen.getByText("11:30 AM")).toHaveClass("font-sans");
   });
 
-  it("decorates the timeline line with a daisy and bud (hidden from screen readers)", () => {
+  it("decorates the timeline line with a flower (hidden from screen readers)", () => {
     const { container } = render(<DaySection />);
     const decorative = container.querySelectorAll('svg[aria-hidden="true"]');
-    expect(decorative.length).toBeGreaterThanOrEqual(2);
+    expect(decorative.length).toBeGreaterThanOrEqual(1);
   });
 });

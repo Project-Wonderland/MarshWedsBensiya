@@ -22,10 +22,10 @@ describe("HeroSection", () => {
     expect(screen.queryByText("Together with Our families")).not.toBeInTheDocument();
   });
 
-  it("invites guests to celebrate 'our wedding'", () => {
+  it("invites guests to celebrate our journey together", () => {
     render(<HeroSection />);
     expect(
-      screen.getByText("Joyfully invite you to celebrate our wedding"),
+      screen.getByText(/cordially invite you to celebrate the beginning of our beautiful journey together/i),
     ).toBeInTheDocument();
   });
 
@@ -37,7 +37,7 @@ describe("HeroSection", () => {
       "and",
       "Gnana Bensiya",
       "Together with our families",
-      "Joyfully invite you to celebrate our wedding",
+      "cordially invite you to celebrate the beginning of our beautiful journey together",
     ].map((s) => text.indexOf(s, text.indexOf("Arun Marshlin")));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -51,8 +51,8 @@ describe("HeroSection", () => {
 
   it("keeps the date and the time each on one line, so '11:30 AM' never splits", () => {
     render(<HeroSection />);
-    const date = screen.getByText("Saturday, January 16, 2027 -");
-    const time = screen.getByText("Time: 11:30 AM");
+    const date = screen.getByText("Saturday, January 16, 2027");
+    const time = screen.getByText("11:30 AM");
     expect(date).toHaveClass("whitespace-nowrap");
     expect(time).toHaveClass("whitespace-nowrap");
     // they are siblings, so the browser may wrap between them but never inside either
@@ -82,10 +82,10 @@ describe("HeroSection", () => {
     expect(features).toBe("noopener,noreferrer");
   });
 
-  it("tells visitors to scroll: a 'Scroll Down' button with an arrow", () => {
+  it("renders an accessible scroll arrow button without the 'Scroll Down' text label", () => {
     render(<HeroSection />);
     const cue = screen.getByRole("button", { name: "Scroll down to the invitation" });
-    expect(cue).toHaveTextContent("Scroll Down");
+    expect(cue).not.toHaveTextContent("Scroll Down");
     expect(cue.querySelector("svg")).toBeInTheDocument();
   });
 
