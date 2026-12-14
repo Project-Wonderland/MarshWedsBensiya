@@ -3,8 +3,7 @@
 import { useSyncExternalStore } from "react";
 import Countdown, { CountdownRenderProps } from "react-countdown";
 import { motion } from "framer-motion";
-import { CalendarPlus, Sparkles } from "lucide-react";
-import { triggerConfetti, triggerGoldenShower } from "@/lib/confetti";
+import { CalendarPlus } from "lucide-react";
 import { generateGoogleCalendarUrl } from "@/lib/calendar";
 import { FloralDivider, SectionEyebrow } from "./Ornaments";
 
@@ -94,11 +93,6 @@ export default function CountdownSection() {
     );
   };
 
-  const handleCelebrate = () => {
-    triggerConfetti();
-    triggerGoldenShower();
-  };
-
   return (
     <section className="relative w-full py-22 md:py-28 px-4 sm:px-6 text-center bg-gradient-to-b from-[#F4EDE0]/60 via-[#EFE6D5]/78 to-[#F4EDE0]/60 border-y border-[#C5A059]/28">
       <motion.div
@@ -138,19 +132,6 @@ export default function CountdownSection() {
 
         {/* Interactive Action Bar */}
         <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mt-12">
-          <button
-            onClick={handleCelebrate}
-            type="button"
-            className="btn-emerald-luxury group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-sans font-semibold text-xs sm:text-[13px] uppercase tracking-[0.18em] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A059]"
-          >
-            <Sparkles
-              className="w-4 h-4 text-[#EFE0AE] group-hover:rotate-12 transition-transform duration-300"
-              strokeWidth={1.7}
-              aria-hidden="true"
-            />
-            <span>Send Confetti Shower</span>
-          </button>
-
           <a
             href={generateGoogleCalendarUrl()}
             target="_blank"

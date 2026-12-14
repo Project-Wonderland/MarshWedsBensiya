@@ -2,20 +2,12 @@ import { act, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import CountdownSection from "./CountdownSection";
 
-const { triggerConfetti, triggerGoldenShower } = vi.hoisted(() => ({
-  triggerConfetti: vi.fn(),
-  triggerGoldenShower: vi.fn(),
-}));
-vi.mock("@/lib/confetti", () => ({ triggerConfetti, triggerGoldenShower }));
-
 const unitValue = (label: string) =>
   within(screen.getByText(label).parentElement as HTMLElement).getByText(/^\d+$/).textContent;
 
 describe("CountdownSection", () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    triggerConfetti.mockClear();
-    triggerGoldenShower.mockClear();
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -78,16 +70,12 @@ describe("CountdownSection", () => {
     expect(screen.getByText(/Today is the Joyous Day/)).toBeInTheDocument();
   });
 
-  it("'Send Confetti Shower' fires both confetti effects", () => {
+  it("has no 'Send Confetti Shower' button", () => {
     vi.setSystemTime(new Date("2026-12-06T10:00:00"));
     render(<CountdownSection />);
 
-    act(() => {
-      screen.getByRole("button", { name: /Send Confetti Shower/ }).click();
-    });
-
-    expect(triggerConfetti).toHaveBeenCalledTimes(1);
-    expect(triggerGoldenShower).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: /Confetti/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Confetti Shower/)).not.toBeInTheDocument();
   });
 
   it("links 'Google Calendar' to a prefilled event in a new tab", () => {
