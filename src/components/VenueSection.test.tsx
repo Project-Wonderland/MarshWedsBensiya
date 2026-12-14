@@ -12,7 +12,7 @@ describe("VenueSection", () => {
     expect(
       screen.getByRole("heading", { level: 3, name: "Illikkal Convention Center" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Chudalappra, Puthuparamba Rd")).toBeInTheDocument();
+    expect(screen.getByText("Chudalappara, Puthuparamba Rd")).toBeInTheDocument();
     expect(screen.getByText(/Kerala 676501/)).toBeInTheDocument();
   });
 
