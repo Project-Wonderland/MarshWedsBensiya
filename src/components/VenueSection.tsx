@@ -82,7 +82,7 @@ export default function VenueSection() {
   const [copied, setCopied] = useState(false);
 
   const venueAddress =
-    "Illikkal Convention Center, Chudalappra, Puthuparamba Rd, Chudalappara, Kerala 676501";
+    "Illikkal Convention Center, Chudalappara, Puthuparamba Rd, Chudalappara, Kerala 676501";
   const googleMapsUrl = "https://maps.app.goo.gl/egGVsMvbf6EXfVQk6?g_st=ac";
 
   const handleCopyAddress = () => {
@@ -148,7 +148,7 @@ export default function VenueSection() {
                 </h3>
 
                 <p className="text-base md:text-[1.08rem] text-[#352E27] font-sans font-medium tracking-[0.01em] mb-1">
-                  Chudalappra, Puthuparamba Rd
+                  Chudalappara, Puthuparamba Rd
                 </p>
                 <p className="text-sm text-[#5C5347] font-sans tracking-[0.025em]">
                   Chudalappara, Kerala 676501, India
